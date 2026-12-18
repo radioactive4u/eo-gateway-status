@@ -1,0 +1,132 @@
+{
+  "user_agent": "eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)",
+  "timeout_seconds": 15,
+  "max_body_bytes": 8192,
+  "history_limit_per_vantage": 672,
+  "spark_points": 48,
+  "cadence_minutes": 15,
+  "page_url": "https://radioactive4u.github.io/eo-gateway-status/",
+  "feed_url": "https://radioactive4u.github.io/eo-gateway-status/rss.xml",
+  "groups": [
+    {
+      "id": "nasa",
+      "title": "NASA Earthdata / DAACs"
+    },
+    {
+      "id": "copernicus",
+      "title": "Copernicus"
+    },
+    {
+      "id": "cloud-stac",
+      "title": "Cloud STAC"
+    },
+    {
+      "id": "noaa",
+      "title": "NOAA"
+    }
+  ],
+  "gateways": [
+    {
+      "id": "earthdata-login",
+      "name": "NASA Earthdata Login (EDL)",
+      "group": "nasa",
+      "provider": "NASA Earthdata",
+      "url": "https://urs.earthdata.nasa.gov/",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "Earthdata Login home page. Pipelines that use NASA Earthdata tokens start here."
+    },
+    {
+      "id": "cmr-stac",
+      "name": "NASA CMR STAC API",
+      "group": "nasa",
+      "provider": "NASA Earthdata",
+      "url": "https://cmr.earthdata.nasa.gov/stac",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "Common Metadata Repository STAC catalog root."
+    },
+    {
+      "id": "asf-search",
+      "name": "ASF DAAC Search API",
+      "group": "nasa",
+      "provider": "ASF DAAC",
+      "url": "https://api.daac.asf.alaska.edu/health",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "Health document for the ASF Search API. The bare count URL returns HTTP 400 unless a real search parameter is set, and a collection-wide count is more work than a status probe should cause."
+    },
+    {
+      "id": "asf-nisar",
+      "name": "ASF NISAR Earthdata Cloud Gateway",
+      "group": "nasa",
+      "provider": "ASF DAAC",
+      "url": "https://nisar.asf.earthdatacloud.nasa.gov/s3credentials",
+      "expected_statuses": [200, 302, 307],
+      "auth_redirect_hosts": ["urs.earthdata.nasa.gov"],
+      "expect_json": false,
+      "description": "Protected S3 credential endpoint. A redirect to Earthdata Login is healthy. HTTP 502, 503, and 504 are gateway outages."
+    },
+    {
+      "id": "obdaac-oceancolor",
+      "name": "NASA OB.DAAC / OceanColor",
+      "group": "nasa",
+      "provider": "OB.DAAC",
+      "url": "https://oceandata.sci.gsfc.nasa.gov/",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "Ocean Biology DAAC OceanColor portal."
+    },
+    {
+      "id": "lpdaac-s3",
+      "name": "LP DAAC Earthdata Cloud Gateway",
+      "group": "nasa",
+      "provider": "LP DAAC",
+      "url": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
+      "expected_statuses": [200, 302, 307],
+      "auth_redirect_hosts": ["urs.earthdata.nasa.gov"],
+      "expect_json": false,
+      "description": "LP DAAC Cumulus protected-gateway credential check. A redirect to Earthdata Login is healthy. Verified lighter than the AppEEARS product list."
+    },
+    {
+      "id": "cdse-stac",
+      "name": "Copernicus Data Space Ecosystem STAC",
+      "group": "copernicus",
+      "provider": "Copernicus",
+      "url": "https://catalogue.dataspace.copernicus.eu/stac",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "CDSE asset-level STAC catalog root."
+    },
+    {
+      "id": "planetary-computer",
+      "name": "Microsoft Planetary Computer STAC",
+      "group": "cloud-stac",
+      "provider": "Microsoft",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "Planetary Computer STAC API root."
+    },
+    {
+      "id": "earth-search",
+      "name": "Element 84 Earth Search STAC",
+      "group": "cloud-stac",
+      "provider": "Element 84",
+      "url": "https://earth-search.aws.element84.com/v1",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "Earth Search STAC API of public datasets on AWS."
+    },
+    {
+      "id": "noaa-coastwatch",
+      "name": "NOAA CoastWatch ERDDAP",
+      "group": "noaa",
+      "provider": "NOAA",
+      "url": "https://coastwatch.noaa.gov/erddap/version",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL."
+    }
+  ]
+}
