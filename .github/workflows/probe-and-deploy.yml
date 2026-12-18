@@ -1,0 +1,144 @@
+name: Probe and deploy
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      vantage_id:
+        description: Vantage id for a probe from this runner
+        default: us-github-actions
+        required: false
+        type: string
+      vantage_label:
+        description: Human-readable vantage label. Do not enter an IP address.
+        default: US (GitHub Actions)
+        required: false
+        type: string
+      vantage_region:
+        description: Region code
+        default: us
+        required: false
+        type: string
+      vantage_country:
+        description: Country code
+        default: US
+        required: false
+        type: string
+      snapshot_url:
+        description: Optional HTTPS URL of an external vantage snapshot to merge instead of probing
+        default: ""
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data/**"
+      - "rss.xml"
+  pull_request:
+  repository_dispatch:
+    types:
+      - vantage-probe
+
+# contents: write lets the probe commit status data.
+# pages + id-token let the deploy job publish GitHub Pages.
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'probe-and-deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test status rules
+        run: python3 -m unittest discover -s tests -v
+
+  probe:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test status rules
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Probe or merge a vantage
+        env:
+          # Passed through the environment so a snapshot URL cannot break the script.
+          VANTAGE_ID: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.vantage_id || 'us-github-actions' }}
+          VANTAGE_LABEL: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.vantage_label || 'US (GitHub Actions)' }}
+          VANTAGE_REGION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.vantage_region || 'us' }}
+          VANTAGE_COUNTRY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.vantage_country || 'US' }}
+          SNAPSHOT_URL: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.snapshot_url || github.event_name == 'workflow_dispatch' && github.event.inputs.snapshot_url || '' }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "repository_dispatch" ] && [ -z "${SNAPSHOT_URL}" ]; then
+            echo "repository_dispatch requires client_payload.snapshot_url" >&2
+            exit 1
+          fi
+          if [ -n "${SNAPSHOT_URL}" ]; then
+            python3 scripts/merge_vantage.py --snapshot-url "${SNAPSHOT_URL}"
+          else
+            python3 scripts/probe.py \
+              --vantage "${VANTAGE_ID}" \
+              --vantage-label "${VANTAGE_LABEL}" \
+              --vantage-region "${VANTAGE_REGION}" \
+              --vantage-country "${VANTAGE_COUNTRY}"
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare the Pages site
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets _site/data _site/config
+          cp index.html rss.xml _site/
+          cp assets/styles.css assets/app.js assets/favicon.svg _site/assets/
+          cp data/status.json data/history.json _site/data/
+          cp config/gateways.json _site/config/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Commit probe data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.json data/history.json rss.xml
+          if git diff --cached --quiet; then
+            echo "Probe data unchanged."
+          else
+            git commit -m "Update gateway status from probe"
+            git push
+          fi
+
+  deploy:
+    needs: probe
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

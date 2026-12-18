@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "gateways": {
+    "earthdata-login": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 10337,
+          "healthy": true
+        }
+      ]
+    },
+    "cmr-stac": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 90,
+          "healthy": true
+        }
+      ]
+    },
+    "asf-search": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 182,
+          "healthy": true
+        }
+      ]
+    },
+    "asf-nisar": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "auth_redirect",
+          "http_status": 302,
+          "latency_ms": 2852,
+          "healthy": true
+        }
+      ]
+    },
+    "obdaac-oceancolor": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 48,
+          "healthy": true
+        }
+      ]
+    },
+    "lpdaac-s3": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "auth_redirect",
+          "http_status": 307,
+          "latency_ms": 341,
+          "healthy": true
+        }
+      ]
+    },
+    "cdse-stac": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 486,
+          "healthy": true
+        }
+      ]
+    },
+    "planetary-computer": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 334,
+          "healthy": true
+        }
+      ]
+    },
+    "earth-search": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 209,
+          "healthy": true
+        }
+      ]
+    },
+    "noaa-coastwatch": {
+      "us-east": [
+        {
+          "checked_at": "2026-12-18T05:12:26Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 53,
+          "healthy": true
+        }
+      ]
+    }
+  },
+  "retention_per_vantage": 672
+}
