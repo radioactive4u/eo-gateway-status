@@ -1,0 +1,305 @@
+const STATUS_LABEL = {
+  operational: "Operational",
+  degraded: "Degraded",
+  regional: "Regional",
+  down: "Down",
+  unknown: "Unknown",
+};
+
+const CLASS_LABEL = {
+  ok: "ok",
+  auth_redirect: "auth redirect",
+  rate_limited: "rate limited",
+  gateway_error: "gateway error",
+  timeout: "timeout",
+  tls_error: "TLS error",
+  connection_error: "connection error",
+  unexpected_status: "unexpected status",
+};
+
+const HEADLINE = {
+  operational: "All monitored gateways are responding",
+  degraded: "A check failed once and is not a confirmed outage",
+  regional: "A gateway is failing from only one vantage",
+  down: "A gateway is failing from every active vantage",
+  unknown: "Waiting for a fresh check",
+};
+
+const banner = document.querySelector("#banner");
+const bannerTitle = document.querySelector("#banner-title");
+const bannerDetail = document.querySelector("#banner-detail");
+const bannerMeta = document.querySelector("#banner-meta");
+const groupsRoot = document.querySelector("#gateway-groups");
+const incidentList = document.querySelector("#incident-list");
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function formatUtc(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const formatted = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+  return `${formatted} UTC`;
+}
+
+function formatLocal(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
+function ageLabel(iso) {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "";
+  const minutes = Math.max(0, Math.round((Date.now() - then) / 60000));
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${hours} hr ago`;
+  return `${Math.round(hours / 24)} days ago`;
+}
+
+function clockStale(iso, staleAfterMinutes) {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return true;
+  return Date.now() - then > staleAfterMinutes * 60 * 1000;
+}
+
+function uptimeLabel(view, limit) {
+  if (view.uptime_percent == null || !view.checks_in_window) return "no samples yet";
+  const percent = `${view.uptime_percent}%`;
+  if (view.checks_in_window >= limit) return `${percent} of the last 7 days`;
+  const noun = view.checks_in_window === 1 ? "check" : "checks";
+  return `${percent} of ${view.checks_in_window} ${noun}`;
+}
+
+function badge(status) {
+  const node = el("span", `badge ${status || "unknown"}`, STATUS_LABEL[status] || status || "Unknown");
+  return node;
+}
+
+function countLine(overall) {
+  return ["operational", "degraded", "regional", "down", "unknown"]
+    .filter((key) => overall[key])
+    .map((key) => `${overall[key]} ${key}`)
+    .join(" · ");
+}
+
+function renderBanner(status) {
+  const overall = status.overall || { status: "unknown" };
+  const headline = overall.status || "unknown";
+  banner.className = `banner banner-${headline}`;
+  bannerTitle.textContent = HEADLINE[headline] || HEADLINE.unknown;
+  const counts = countLine(overall);
+  const labels = Object.values(status.vantages || {})
+    .map((vantage) => vantage.label || vantage.id)
+    .filter(Boolean);
+  const vantageText = labels.length ? `Vantages: ${labels.join(", ")}` : "No vantages have reported yet";
+  bannerDetail.textContent = [counts, vantageText].filter(Boolean).join(" · ");
+  const updated = status.generated_at;
+  bannerMeta.textContent = updated
+    ? `Updated ${formatUtc(updated)} · ${formatLocal(updated)} your time`
+    : "";
+}
+
+function spark(points) {
+  const row = el("div", "spark");
+  const recent = points || [];
+  const healthy = recent.filter((point) => point.healthy).length;
+  row.setAttribute("role", "img");
+  row.setAttribute(
+    "aria-label",
+    recent.length
+      ? `${healthy} of ${recent.length} recent checks responded as expected`
+      : "No recent checks",
+  );
+  recent.forEach((point) => {
+    const bar = el("span", point.healthy ? "hit" : "miss");
+    const http = point.http_status == null ? "no HTTP status" : `HTTP ${point.http_status}`;
+    const latency = point.latency_ms == null ? "" : `, ${point.latency_ms} ms`;
+    bar.title = `${formatUtc(point.checked_at)} · ${CLASS_LABEL[point.classification] || point.classification} · ${http}${latency}`;
+    row.append(bar);
+  });
+  return row;
+}
+
+function renderVantage(id, view, limit, staleAfterMinutes) {
+  const stale = view.stale || clockStale(view.checked_at, staleAfterMinutes);
+  const block = el("div", stale ? "vantage stale" : "vantage");
+  const line = el("div", "vantage-line");
+  const name = el("div", "vantage-name", view.label || id);
+  if (stale) name.append(document.createTextNode(" · stale"));
+  line.append(name, badge(stale ? "unknown" : view.status));
+  const http = view.http_status == null ? "—" : String(view.http_status);
+  const latency = view.latency_ms == null ? "—" : `${view.latency_ms} ms`;
+  const failures = view.consecutive_failures > 0 ? ` · ${view.consecutive_failures} consecutive` : "";
+  const metrics = el(
+    "p",
+    "metrics",
+    `${http} ${CLASS_LABEL[view.classification] || view.classification || ""} · ${latency} · ${uptimeLabel(view, limit)}${failures}`,
+  );
+  const when = el(
+    "p",
+    "checked",
+    view.checked_at ? `${formatUtc(view.checked_at)} · ${formatLocal(view.checked_at)} your time · ${ageLabel(view.checked_at)}` : "",
+  );
+  block.append(line, metrics, spark(view.recent), when);
+  if (view.error) block.append(el("p", "checked", view.error));
+  return { block, stale };
+}
+
+function displayedStatus(gateway, staleAfterMinutes) {
+  const views = Object.values(gateway.vantages || {});
+  if (!views.length) return { status: gateway.status || "unknown", summary: gateway.summary || "" };
+  const allStale = views.every((view) => view.stale || clockStale(view.checked_at, staleAfterMinutes));
+  if (allStale) {
+    return {
+      status: "unknown",
+      summary: "The last check is outside the freshness window, so this is not a current signal.",
+    };
+  }
+  return { status: gateway.status || "unknown", summary: gateway.summary || "" };
+}
+
+function renderCard(gateway, limit, staleAfterMinutes) {
+  const shown = displayedStatus(gateway, staleAfterMinutes);
+  const card = el("article", `card ${shown.status}`);
+  const top = el("div", "card-top");
+  const titles = el("div");
+  titles.append(el("p", "provider", gateway.provider || ""));
+  titles.append(el("h4", null, gateway.name || gateway.id));
+  top.append(titles, badge(shown.status));
+  card.append(top);
+  if (gateway.description) card.append(el("p", "description", gateway.description));
+  if (shown.summary) card.append(el("p", "summary", shown.summary));
+  const link = document.createElement("a");
+  link.className = "endpoint";
+  link.href = gateway.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = gateway.url;
+  card.append(link);
+  const vantages = gateway.vantages || {};
+  const fresh = [];
+  const inactive = [];
+  Object.keys(vantages).forEach((id) => {
+    const rendered = renderVantage(id, vantages[id], limit, staleAfterMinutes);
+    if (rendered.stale) inactive.push({ id, view: vantages[id], block: rendered.block });
+    else fresh.push(rendered.block);
+  });
+  const visible = fresh.length ? fresh : inactive.map((item) => item.block);
+  visible.forEach((block) => card.append(block));
+  if (fresh.length && inactive.length) {
+    const labels = inactive.map((item) => item.view.label || item.id).join(", ");
+    card.append(el("p", "checked", `Inactive ${inactive.length === 1 ? "vantage" : "vantages"}: ${labels}`));
+  }
+  return card;
+}
+
+function renderGateways(status) {
+  groupsRoot.replaceChildren();
+  const staleAfter = status.stale_after_minutes || 60;
+  const limit = status.history_limit_per_vantage || 672;
+  const grouped = new Map((status.groups || []).map((group) => [group.id, { ...group, gateways: [] }]));
+  const extras = [];
+  (status.gateways || []).forEach((gateway) => {
+    const bucket = grouped.get(gateway.group);
+    if (bucket) bucket.gateways.push(gateway);
+    else extras.push(gateway);
+  });
+  const sections = [...grouped.values()].filter((group) => group.gateways.length);
+  if (extras.length) sections.push({ id: "other", title: "Other", gateways: extras });
+  if (!sections.length) {
+    groupsRoot.append(el("p", "empty", "No gateways in the latest snapshot."));
+    return;
+  }
+  sections.forEach((group) => {
+    const section = el("section", "group");
+    section.append(el("h3", null, group.title || group.id));
+    const cards = el("div", "cards");
+    group.gateways.forEach((gateway) => cards.append(renderCard(gateway, limit, staleAfter)));
+    section.append(cards);
+    groupsRoot.append(section);
+  });
+}
+
+function renderIncidents(status) {
+  incidentList.replaceChildren();
+  const transitions = [...(status.transitions || [])].reverse();
+  if (!transitions.length) {
+    const item = el("li", "incident");
+    item.append(
+      el(
+        "p",
+        "empty",
+        "No state changes recorded yet. A single failed check stays at degraded and does not open an incident.",
+      ),
+    );
+    incidentList.append(item);
+    return;
+  }
+  transitions.slice(0, 20).forEach((transition) => {
+    const item = el("li", "incident");
+    const top = el("div", "incident-top");
+    const time = document.createElement("time");
+    time.dateTime = transition.at || "";
+    time.textContent = transition.at
+      ? `${formatUtc(transition.at)} · ${formatLocal(transition.at)}`
+      : "";
+    top.append(time);
+    top.append(el("strong", null, transition.gateway_name || transition.gateway_id || "Gateway"));
+    top.append(
+      el(
+        "span",
+        "transition",
+        `${STATUS_LABEL[transition.from_status] || transition.from_status} → ${STATUS_LABEL[transition.to_status] || transition.to_status}`,
+      ),
+    );
+    if (transition.rss) top.append(el("span", "feed-flag", "In the incident feed"));
+    item.append(top);
+    if (transition.summary) item.append(el("p", "summary", transition.summary));
+    incidentList.append(item);
+  });
+}
+
+function render(status) {
+  renderBanner(status);
+  renderGateways(status);
+  renderIncidents(status);
+}
+
+async function load() {
+  const response = await fetch(`data/status.json?ts=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`status.json returned HTTP ${response.status}`);
+  return response.json();
+}
+
+async function refresh() {
+  try {
+    render(await load());
+  } catch (error) {
+    banner.className = "banner banner-unknown";
+    bannerTitle.textContent = "Status data is not available";
+    bannerDetail.textContent = error instanceof Error ? error.message : "The latest snapshot could not be read.";
+    bannerMeta.textContent = "";
+  }
+}
+
+document.querySelector("#refresh").addEventListener("click", refresh);
+refresh();
+setInterval(refresh, 5 * 60 * 1000);

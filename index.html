@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EO Gateway Status</title>
+  <meta name="description" content="Independent, read-only status signal for open Earth Observation data gateways used by automated cloud-native GIS pipelines.">
+  <meta name="theme-color" content="#0f5f5c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="EO Gateway Status incidents" href="rss.xml">
+</head>
+<body>
+  <a class="skip" href="#gateways">Skip to gateways</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="assets/favicon.svg" width="36" height="36" alt="">
+        <div>
+          <p class="eyebrow">Community utility for EO pipelines</p>
+          <h1>EO Gateway Status</h1>
+        </div>
+      </div>
+      <p class="lede">
+        Independent, read-only checks of open Earth-observation data gateways.
+        Built for people running automated, cloud-native GIS pipelines who want a shared signal
+        when a gateway is slow, sending people to sign in, or confirmed unreachable.
+        Official status pages and support channels below remain the authoritative source.
+      </p>
+      <a class="source-link" href="https://github.com/radioactive4u/eo-gateway-status">View source</a>
+    </div>
+  </header>
+
+  <section class="channels-band" aria-labelledby="channels-title">
+    <div class="wrap">
+      <div class="channels-head">
+        <h2 id="channels-title">Official status and support</h2>
+        <p>These are the places to confirm an incident or ask for help. This page does not replace them.</p>
+      </div>
+      <ul class="channels">
+        <li><a href="https://status.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Earthdata Status</a></li>
+        <li><a href="https://forum.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">Earthdata Forum</a></li>
+        <li><a href="mailto:uso@asf.alaska.edu">ASF User Support</a></li>
+        <li><a href="https://operations.dashboard.copernicus.eu/index" target="_blank" rel="noopener noreferrer">Copernicus Operations Dashboard</a></li>
+        <li><a href="https://planetarycomputer.microsoft.com/" target="_blank" rel="noopener noreferrer">Planetary Computer</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banner banner-unknown" id="banner" aria-live="polite">
+    <div class="wrap banner-inner">
+      <div>
+        <p class="banner-kicker" id="banner-kicker">Ecosystem</p>
+        <h2 id="banner-title">Loading the latest checks…</h2>
+        <p id="banner-detail"></p>
+      </div>
+      <div class="banner-side">
+        <p class="banner-meta" id="banner-meta"></p>
+        <button type="button" id="refresh" class="refresh">Refresh</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <details class="reader">
+        <summary>How to read a status</summary>
+        <ul>
+          <li><strong>Operational</strong> — the latest check matched the expected response. A redirect to Earthdata Login on a protected gateway counts as healthy.</li>
+          <li><strong>Degraded</strong> — one check failed. A single miss is not an outage.</li>
+          <li><strong>Regional</strong> — only one vantage point is failing. The gateway is still responding from somewhere else, which often means a CDN, network, or source-IP issue.</li>
+          <li><strong>Down</strong> — two or more consecutive failures. When more than one vantage is reporting, every active vantage is failing.</li>
+        </ul>
+      </details>
+
+      <section id="gateways" aria-labelledby="gateways-title">
+        <div class="section-head">
+          <h2 id="gateways-title">Gateways</h2>
+          <p id="gateway-note">Each card shows the vantage that made the check, the HTTP result, and a short recent timeline.</p>
+        </div>
+        <div id="gateway-groups"></div>
+      </section>
+
+      <section id="incidents" aria-labelledby="incidents-title">
+        <div class="section-head">
+          <h2 id="incidents-title">Recent state changes</h2>
+          <p>
+            The <a href="rss.xml">incident feed</a> stays quiet.
+            It publishes only when a gateway becomes down, and when that confirmed outage returns to operational.
+          </p>
+        </div>
+        <ol id="incident-list"></ol>
+      </section>
+
+      <section id="maintainers" class="maintainers" aria-labelledby="maintainers-title">
+        <h2 id="maintainers-title">For gateway maintainers</h2>
+        <p>
+          This is a shared signal for people automating Earth-observation workflows.
+          It is not an official status page, and it is not a judgment of any provider.
+          Probes are deliberately small so they can run in public every fifteen minutes without becoming a burden.
+        </p>
+        <ul>
+          <li>One read-only request per gateway. No retries, no parallel bursts, and no payload downloads.</li>
+          <li>Responses are capped at 8 KB. The timeout is 15 seconds.</li>
+          <li>Every request sends <code>eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)</code>.</li>
+          <li>A single failure stays at degraded. Down requires two consecutive failures, and with multiple vantages it requires every active vantage to be down.</li>
+          <li>Expected sign-in redirects count as healthy. HTTP 429 is recorded as rate limiting. HTTP 502, 503, and 504 are recorded as gateway errors.</li>
+          <li>Published results name the vantage region only. Probe machines’ private IP addresses are not stored or shown.</li>
+        </ul>
+        <p>
+          If you operate one of these gateways, please open an
+          <a href="https://github.com/radioactive4u/eo-gateway-status/issues/new">issue</a>
+          or a pull request. A preferred lightweight health endpoint, a slower cadence, or a note about planned maintenance are all welcome and will be treated as the source of truth for that probe.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Machine-readable snapshots from the same files this page reads.</p>
+      <ul>
+        <li><a href="data/status.json">status.json</a></li>
+        <li><a href="data/history.json">history.json</a></li>
+        <li><a href="rss.xml">rss.xml</a></li>
+        <li><a href="config/gateways.json">gateways.json</a></li>
+        <li><a href="https://github.com/radioactive4u/eo-gateway-status">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <noscript>
+    <p class="noscript">This dashboard reads <a href="data/status.json">data/status.json</a>. Enable JavaScript to render the cards, or open that file directly.</p>
+  </noscript>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

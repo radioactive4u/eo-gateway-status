@@ -1,2 +1,192 @@
-# eo-gateway-status
-Live synthetic status monitor for open Earth Observation (EO) data gateways — NASA DAACs (ASF/NISAR, OB.DAAC/PACE, LP DAAC, PO.DAAC), Copernicus CDSE, NOAA ERDDAP/OPeNDAP, and Planetary Computer.
+# EO Gateway Status
+
+Independent, read-only status signal for open Earth Observation data gateways. It is a community utility for people running automated, cloud-native GIS pipelines. It is not an official status page, and it is not a critique of any provider.
+
+Official channels are authoritative:
+
+- [NASA Earthdata Status](https://status.earthdata.nasa.gov/)
+- [Earthdata Forum](https://forum.earthdata.nasa.gov/)
+- [ASF User Support](mailto:uso@asf.alaska.edu)
+- [Copernicus Operations Dashboard](https://operations.dashboard.copernicus.eu/index)
+- [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/)
+
+After GitHub Pages is enabled, the site is published at <https://radioactive4u.github.io/eo-gateway-status/>.
+
+## What it checks
+
+| Gateway | Probe | Healthy result |
+| --- | --- | --- |
+| NASA Earthdata Login (EDL) | `https://urs.earthdata.nasa.gov/` | HTTP 200 |
+| NASA CMR STAC API | `https://cmr.earthdata.nasa.gov/stac` | HTTP 200 JSON |
+| ASF DAAC Search API | `https://api.daac.asf.alaska.edu/health` | HTTP 200 JSON |
+| ASF NISAR Earthdata Cloud Gateway | `https://nisar.asf.earthdatacloud.nasa.gov/s3credentials` | HTTP 302 or 307 to `urs.earthdata.nasa.gov`. HTTP 5xx is an outage. |
+| NASA OB.DAAC / OceanColor | `https://oceandata.sci.gsfc.nasa.gov/` | HTTP 200 |
+| LP DAAC Earthdata Cloud Gateway | `https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials` | HTTP 302 or 307 to `urs.earthdata.nasa.gov` |
+| Copernicus Data Space Ecosystem STAC | `https://catalogue.dataspace.copernicus.eu/stac` | HTTP 200 JSON |
+| Microsoft Planetary Computer STAC | `https://planetarycomputer.microsoft.com/api/stac/v1` | HTTP 200 JSON |
+| Element 84 Earth Search STAC | `https://earth-search.aws.element84.com/v1` | HTTP 200 JSON |
+| NOAA CoastWatch ERDDAP | `https://coastwatch.noaa.gov/erddap/version` | HTTP 200 |
+
+Two URLs differ from the obvious first guess, on purpose:
+
+- The ASF search URL with only `output=count&maxResults=1` returns HTTP 400 until a real search field is set, and a collection-wide count is more work than a status probe should cause. The probe uses the Search API health document on the same host.
+- CoastWatch `/erddap/info/index.json` redirects to a large dataset index. The probe uses the small `/erddap/version` string.
+- LP DAAC is checked at the Cumulus protected-gateway credential URL. A login redirect is healthy. The AppEEARS product list is much larger, so it is not polled.
+
+Endpoints live in [`config/gateways.json`](config/gateways.json).
+
+## How a status is decided
+
+Each check is one of:
+
+| Class | Meaning | Healthy? |
+| --- | --- | --- |
+| `ok` | Expected 2xx, and JSON where the endpoint is a JSON API | yes |
+| `auth_redirect` | Expected redirect to the configured login host | yes |
+| `rate_limited` | HTTP 429 | no |
+| `gateway_error` | HTTP 5xx, including 502, 503, and 504 | no |
+| `timeout` | No response within 15 seconds | no |
+| `tls_error` | TLS handshake or certificate failure | no |
+| `connection_error` | DNS, connection, or other transport failure | no |
+| `unexpected_status` | Any other HTTP result | no |
+
+Consecutive failures are counted per gateway, per vantage:
+
+- `0` failures → **operational**
+- `1` failure → **degraded** (a single blip, not an outage)
+- `2` or more → **down**
+
+A healthy check resets the streak. The monitor never marks a gateway down from one failed check.
+
+### Vantages
+
+A vantage is a named place the probe runs from, such as `us-github-actions` / `US (GitHub Actions)`. The status file keeps each vantage's latest result:
+
+```json
+"vantages": {
+  "us-github-actions": {
+    "label": "US (GitHub Actions)",
+    "region": "us",
+    "country": "US",
+    "status": "operational",
+    "classification": "ok",
+    "http_status": 200,
+    "latency_ms": 120
+  }
+}
+```
+
+Private IP addresses are not collected or published. Labels have to be place names.
+
+With one vantage, the gateway keeps that vantage's state. With two or more fresh vantages:
+
+- every vantage operational → **operational**
+- exactly one vantage failing → **regional** (a CDN, network, or source-IP issue is more likely than a global outage)
+- every vantage **down** → **down**
+- more than one failing, but not all down → **degraded**
+
+A vantage with no check inside four probe intervals (60 minutes at the default cadence) is stale. Stale vantages are left out of the rollup. The page keeps showing them when they are the only sample, and tucks them into an inactive note once a fresher vantage is reporting.
+
+`data/status.json` is the current snapshot, including a 48-check sparkline and a 7-day-style uptime figure per vantage. Uptime uses the retained window, up to 672 checks (about seven days at a 15-minute cadence). Fewer checks are labeled as a sample count rather than as seven days.
+
+`data/history.json` keeps that window per gateway, per vantage.
+
+`rss.xml` publishes an entry only when a gateway becomes **down**, and when a confirmed outage returns to **operational**. A single blip and a regional split do not enter the feed.
+
+## For gateway maintainers
+
+Please open an [issue](https://github.com/radioactive4u/eo-gateway-status/issues/new) or a pull request if you operate one of these gateways. A preferred lightweight health endpoint, a slower cadence, or a note about planned maintenance will be treated as the source of truth for that probe.
+
+Probe hygiene:
+
+- Read-only `GET` only. Redirects are not followed, so a login redirect stays a redirect.
+- One attempt. No retries and no parallel fan-out.
+- 15-second timeout and an 8 KB body cap.
+- User-Agent on every request: `eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)`
+- Default cadence is every 15 minutes, from one GitHub-hosted runner unless another vantage is added.
+- Expected Earthdata Login redirects on protected gateways count as healthy.
+- Results record the vantage label and region, never a raw probe IP.
+
+## Add another vantage
+
+Run the same probe somewhere else and merge the snapshot. Do not give the extra runner write access to `data/` if a snapshot URL is enough.
+
+```bash
+python3 scripts/probe.py \
+  --vantage ca-cron \
+  --vantage-label "Canada (external cron)" \
+  --vantage-region ca \
+  --vantage-country CA \
+  --snapshot-only \
+  --snapshot-out /tmp/ca-snapshot.json
+```
+
+Host that JSON at an HTTPS URL, then dispatch the merge workflow. The token needs `repo` scope (or fine-grained contents and actions permission) because `repository_dispatch` is limited to people who can write to the repository:
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/radioactive4u/eo-gateway-status/dispatches \
+  -d '{"event_type":"vantage-probe","client_payload":{"snapshot_url":"https://example.com/ca-snapshot.json"}}'
+```
+
+The same URL can be passed to **Actions → Probe and deploy → Run workflow** in the `snapshot_url` field. To merge a file locally:
+
+```bash
+python3 scripts/merge_vantage.py --snapshot /tmp/ca-snapshot.json
+```
+
+The snapshot carries classifications only. Consecutive failures, the regional rollup, history, and RSS are applied here, so a second vantage cannot invent its own definition of "down". Unknown gateway ids are ignored. Re-sending the same `checked_at` does not double-count.
+
+The page reads vantage labels from `status.json`, so a new vantage shows up beside `US (GitHub Actions)` without a frontend change.
+
+## Enable GitHub Pages
+
+The workflow file is `.github/workflows/probe-and-deploy.yml`. It runs on a 15-minute schedule, on every push to `main` (ignoring probe-data commits), and on demand. GitHub may delay the schedule when hosted runners are busy.
+
+After this repository is on `main`:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**. The workflow requests `contents: write` so it can commit `data/status.json`, `data/history.json`, and `rss.xml`, and `pages: write` plus `id-token: write` so it can deploy.
+4. Open **Actions → Probe and deploy → Run workflow** once if the first run stopped at the deploy job before Pages was switched to GitHub Actions.
+5. The site is then served at <https://radioactive4u.github.io/eo-gateway-status/>.
+
+The probe commits data back to `main` and also uploads the static site as a Pages artifact. Paths in the page are relative (`data/status.json`, `data/history.json`, `rss.xml`), so the project-site subpath works.
+
+There is nothing to install on a server. The Python is the standard library only.
+
+## Develop locally
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/probe.py \
+  --vantage us-east \
+  --vantage-label "US East" \
+  --vantage-region us-east \
+  --vantage-country US
+python3 -m http.server 8765
+```
+
+Then open <http://127.0.0.1:8765/>.
+
+The default `--vantage` is `us-github-actions` with the label `US (GitHub Actions)`, which is what the scheduled workflow passes. Override it when the probe is not running on a GitHub-hosted runner.
+
+## Layout
+
+```
+config/gateways.json          Probe targets and cadence
+scripts/probe.py              One vantage, one pass
+scripts/merge_vantage.py      Fold an external snapshot into the shared files
+scripts/status_logic.py       Failure classes, streaks, rollup, RSS
+data/status.json              Current snapshot
+data/history.json             Retained checks
+rss.xml                       Quiet incident feed
+index.html                    Static dashboard
+.github/workflows/probe-and-deploy.yml
+```
+
+## License
+
+[MIT](LICENSE)
