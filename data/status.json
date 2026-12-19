@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T05:12:41Z",
+  "generated_at": "2026-12-19T23:20:34Z",
   "cadence_minutes": 15,
   "stale_after_minutes": 60,
   "history_limit_per_vantage": 672,
@@ -39,6 +39,13 @@
       "region": "us-east",
       "country": "US",
       "last_seen": "2026-12-18T05:12:26Z"
+    },
+    "us-github-actions": {
+      "id": "us-github-actions",
+      "label": "US (GitHub Actions)",
+      "region": "us",
+      "country": "US",
+      "last_seen": "2026-12-19T23:20:30Z"
     }
   },
   "gateways": [
@@ -50,7 +57,7 @@
       "url": "https://urs.earthdata.nasa.gov/",
       "description": "Earthdata Login home page. Pipelines that use NASA Earthdata tokens start here.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -66,13 +73,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 10337,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 461,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 461,
               "healthy": true
             }
           ]
@@ -87,7 +119,7 @@
       "url": "https://cmr.earthdata.nasa.gov/stac",
       "description": "Common Metadata Repository STAC catalog root.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -103,13 +135,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 90,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 156,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 156,
               "healthy": true
             }
           ]
@@ -124,7 +181,7 @@
       "url": "https://api.daac.asf.alaska.edu/health",
       "description": "Health document for the ASF Search API. The bare count URL returns HTTP 400 unless a real search parameter is set, and a collection-wide count is more work than a status probe should cause.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -140,13 +197,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 182,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 231,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 231,
               "healthy": true
             }
           ]
@@ -161,7 +243,7 @@
       "url": "https://nisar.asf.earthdatacloud.nasa.gov/s3credentials",
       "description": "Protected S3 credential endpoint. A redirect to Earthdata Login is healthy. HTTP 502, 503, and 504 are gateway outages.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -177,13 +259,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "auth_redirect",
               "http_status": 302,
               "latency_ms": 2852,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "auth_redirect",
+          "http_status": 302,
+          "latency_ms": 229,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "auth_redirect",
+              "http_status": 302,
+              "latency_ms": 229,
               "healthy": true
             }
           ]
@@ -198,7 +305,7 @@
       "url": "https://oceandata.sci.gsfc.nasa.gov/",
       "description": "Ocean Biology DAAC OceanColor portal.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -214,13 +321,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 48,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1993,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 1993,
               "healthy": true
             }
           ]
@@ -235,7 +367,7 @@
       "url": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
       "description": "LP DAAC Cumulus protected-gateway credential check. A redirect to Earthdata Login is healthy. Verified lighter than the AppEEARS product list.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -251,13 +383,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "auth_redirect",
               "http_status": 307,
               "latency_ms": 341,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "auth_redirect",
+          "http_status": 307,
+          "latency_ms": 227,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "auth_redirect",
+              "http_status": 307,
+              "latency_ms": 227,
               "healthy": true
             }
           ]
@@ -272,7 +429,7 @@
       "url": "https://catalogue.dataspace.copernicus.eu/stac",
       "description": "CDSE asset-level STAC catalog root.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -288,13 +445,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 486,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 951,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 951,
               "healthy": true
             }
           ]
@@ -309,7 +491,7 @@
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
       "description": "Planetary Computer STAC API root.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -325,13 +507,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 334,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 191,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 191,
               "healthy": true
             }
           ]
@@ -346,7 +553,7 @@
       "url": "https://earth-search.aws.element84.com/v1",
       "description": "Earth Search STAC API of public datasets on AWS.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -362,13 +569,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 209,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 141,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 141,
               "healthy": true
             }
           ]
@@ -383,7 +615,7 @@
       "url": "https://coastwatch.noaa.gov/erddap/version",
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL.",
       "status": "operational",
-      "summary": "Responding as expected from US East.",
+      "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -399,13 +631,38 @@
           "error": null,
           "uptime_percent": 100.0,
           "checks_in_window": 1,
-          "stale": false,
+          "stale": true,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 53,
+              "healthy": true
+            }
+          ]
+        },
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 306,
+          "checked_at": "2026-12-19T23:20:30Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-19T23:20:30Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 306,
               "healthy": true
             }
           ]

@@ -10,6 +10,15 @@
           "latency_ms": 10337,
           "healthy": true
         }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 461,
+          "healthy": true
+        }
       ]
     },
     "cmr-stac": {
@@ -19,6 +28,15 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 90,
+          "healthy": true
+        }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 156,
           "healthy": true
         }
       ]
@@ -32,6 +50,15 @@
           "latency_ms": 182,
           "healthy": true
         }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 231,
+          "healthy": true
+        }
       ]
     },
     "asf-nisar": {
@@ -41,6 +68,15 @@
           "classification": "auth_redirect",
           "http_status": 302,
           "latency_ms": 2852,
+          "healthy": true
+        }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "auth_redirect",
+          "http_status": 302,
+          "latency_ms": 229,
           "healthy": true
         }
       ]
@@ -54,6 +90,15 @@
           "latency_ms": 48,
           "healthy": true
         }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1993,
+          "healthy": true
+        }
       ]
     },
     "lpdaac-s3": {
@@ -63,6 +108,15 @@
           "classification": "auth_redirect",
           "http_status": 307,
           "latency_ms": 341,
+          "healthy": true
+        }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "auth_redirect",
+          "http_status": 307,
+          "latency_ms": 227,
           "healthy": true
         }
       ]
@@ -76,6 +130,15 @@
           "latency_ms": 486,
           "healthy": true
         }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 951,
+          "healthy": true
+        }
       ]
     },
     "planetary-computer": {
@@ -85,6 +148,15 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 334,
+          "healthy": true
+        }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 191,
           "healthy": true
         }
       ]
@@ -98,6 +170,15 @@
           "latency_ms": 209,
           "healthy": true
         }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 141,
+          "healthy": true
+        }
       ]
     },
     "noaa-coastwatch": {
@@ -107,6 +188,15 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 53,
+          "healthy": true
+        }
+      ],
+      "us-github-actions": [
+        {
+          "checked_at": "2026-12-19T23:20:30Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 306,
           "healthy": true
         }
       ]
