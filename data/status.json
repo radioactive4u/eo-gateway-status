@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T23:46:23Z",
+  "generated_at": "2026-12-19T23:48:54Z",
   "cadence_minutes": 15,
   "stale_after_minutes": 60,
   "history_limit_per_vantage": 672,
@@ -38,7 +38,7 @@
       "label": "US East",
       "region": "us-east",
       "country": "US",
-      "last_seen": "2026-12-18T05:12:26Z"
+      "last_seen": "2026-12-19T23:48:49Z"
     },
     "us-github-actions": {
       "id": "us-github-actions",
@@ -57,7 +57,7 @@
       "url": "https://urs.earthdata.nasa.gov/",
       "description": "Earthdata Login home page. Pipelines that use NASA Earthdata tokens start here.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -66,20 +66,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 10337,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 618,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 10337,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 896,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 618,
               "healthy": true
             }
           ]
@@ -133,7 +147,7 @@
       "url": "https://cmr.earthdata.nasa.gov/stac",
       "description": "Common Metadata Repository STAC catalog root.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -143,16 +157,30 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 90,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 90,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 87,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 90,
@@ -209,7 +237,7 @@
       "url": "https://api.daac.asf.alaska.edu/health",
       "description": "Health document for the ASF Search API. The bare count URL returns HTTP 400 unless a real search parameter is set, and a collection-wide count is more work than a status probe should cause.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -218,20 +246,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 182,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 223,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 182,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 198,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 223,
               "healthy": true
             }
           ]
@@ -285,7 +327,7 @@
       "url": "https://nisar.asf.earthdatacloud.nasa.gov/s3credentials",
       "description": "Protected S3 credential endpoint. A redirect to Earthdata Login is healthy. HTTP 502, 503, and 504 are gateway outages.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -294,20 +336,34 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 302,
-          "latency_ms": 2852,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 343,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "auth_redirect",
               "http_status": 302,
               "latency_ms": 2852,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "auth_redirect",
+              "http_status": 302,
+              "latency_ms": 344,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "auth_redirect",
+              "http_status": 302,
+              "latency_ms": 343,
               "healthy": true
             }
           ]
@@ -361,7 +417,7 @@
       "url": "https://oceandata.sci.gsfc.nasa.gov/",
       "description": "Ocean Biology DAAC OceanColor portal.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -370,20 +426,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 48,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 1529,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 48,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 1446,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 1529,
               "healthy": true
             }
           ]
@@ -437,7 +507,7 @@
       "url": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
       "description": "LP DAAC Cumulus protected-gateway credential check. A redirect to Earthdata Login is healthy. Verified lighter than the AppEEARS product list.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -446,20 +516,34 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 307,
-          "latency_ms": 341,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 224,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "auth_redirect",
               "http_status": 307,
               "latency_ms": 341,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "auth_redirect",
+              "http_status": 307,
+              "latency_ms": 216,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "auth_redirect",
+              "http_status": 307,
+              "latency_ms": 224,
               "healthy": true
             }
           ]
@@ -513,7 +597,7 @@
       "url": "https://catalogue.dataspace.copernicus.eu/stac",
       "description": "CDSE asset-level STAC catalog root.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -522,20 +606,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 486,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 548,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 486,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 371,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 548,
               "healthy": true
             }
           ]
@@ -589,7 +687,7 @@
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
       "description": "Planetary Computer STAC API root.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -598,20 +696,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 334,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 332,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 334,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 158,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 332,
               "healthy": true
             }
           ]
@@ -665,7 +777,7 @@
       "url": "https://earth-search.aws.element84.com/v1",
       "description": "Earth Search STAC API of public datasets on AWS.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -674,20 +786,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 209,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 160,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 209,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 174,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 160,
               "healthy": true
             }
           ]
@@ -741,7 +867,7 @@
       "url": "https://coastwatch.noaa.gov/erddap/version",
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL.",
       "status": "operational",
-      "summary": "Responding as expected from US (GitHub Actions).",
+      "summary": "Responding as expected from every active vantage.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -750,20 +876,34 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 53,
-          "checked_at": "2026-12-18T05:12:26Z",
+          "latency_ms": 45,
+          "checked_at": "2026-12-19T23:48:49Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 1,
-          "stale": true,
+          "checks_in_window": 3,
+          "stale": false,
           "recent": [
             {
               "checked_at": "2026-12-18T05:12:26Z",
               "classification": "ok",
               "http_status": 200,
               "latency_ms": 53,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:45:42Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 106,
+              "healthy": true
+            },
+            {
+              "checked_at": "2026-12-19T23:48:49Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 45,
               "healthy": true
             }
           ]
@@ -810,5 +950,149 @@
       }
     }
   ],
-  "transitions": []
+  "transitions": [],
+  "freshness": {
+    "checked_at": "2026-12-19T23:48:49Z",
+    "overall": {
+      "status": "fresh",
+      "fresh": 6,
+      "delayed": 0,
+      "stale": 0,
+      "error": 0
+    },
+    "streams": [
+      {
+        "id": "cdse-s2-l2a",
+        "name": "Sentinel-2 L2A",
+        "provider": "Copernicus CDSE",
+        "collection": "sentinel-2-l2a",
+        "url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a/items?limit=8&sortby=-datetime&fields=id,properties.datetime,properties.start_datetime,properties.created,properties.updated,properties.published",
+        "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a",
+        "description": "Newest CDSE Sentinel-2 Level-2A item, sorted by acquisition datetime.",
+        "status": "fresh",
+        "age_hours": 1.49,
+        "latest_datetime": "2026-12-19T22:19:31Z",
+        "published": "2026-12-19T23:43:46Z",
+        "updated": "2026-12-19T23:43:46Z",
+        "granule_id": "S2C_MSIL2A_20261219T221931_N0513_R115_T04VCK_20261219T230308",
+        "fresh_hours": 36,
+        "stale_hours": 72,
+        "http_status": 200,
+        "latency_ms": 417,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
+      },
+      {
+        "id": "cdse-s1-grd",
+        "name": "Sentinel-1 GRD",
+        "provider": "Copernicus CDSE",
+        "collection": "sentinel-1-grd",
+        "url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd/items?limit=8&sortby=-datetime&fields=id,properties.datetime,properties.start_datetime,properties.created,properties.updated,properties.published",
+        "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd",
+        "description": "Newest CDSE Sentinel-1 GRD item, sorted by acquisition datetime.",
+        "status": "fresh",
+        "age_hours": 1.87,
+        "latest_datetime": "2026-12-19T21:56:39Z",
+        "published": "2026-12-19T23:48:23Z",
+        "updated": "2026-12-19T23:48:23Z",
+        "granule_id": "S1D_EW_GRDM_1SSH_20261219T215639_20261219T215710_005979_00B8E5_5D2B_COG",
+        "fresh_hours": 36,
+        "stale_hours": 72,
+        "http_status": 200,
+        "latency_ms": 396,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest Sentinel-1 GRD granule is within the expected publishing window."
+      },
+      {
+        "id": "cmr-viirs-vj109ga",
+        "name": "VIIRS NOAA-20 Surface Reflectance",
+        "provider": "NASA Earthdata CMR",
+        "collection": "VJ109GA.002",
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2631841524-LPCLOUD&page_size=8&sort_key=-start_date",
+        "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2631841524-LPCLOUD",
+        "description": "Newest VJ109GA daily granule. time_start is midnight UTC, so a healthy yesterday granule can be nearly 48 hours old. SNPP VNP09GA stopped updating in this catalog on 2026-11-02, so this stream uses the currently publishing NOAA-20 collection.",
+        "status": "fresh",
+        "age_hours": 47.81,
+        "latest_datetime": "2026-12-18T00:00:00Z",
+        "published": null,
+        "updated": "2026-12-19T06:35:17Z",
+        "granule_id": "VJ109GA.A2026352.h11v01.002.2026353063343",
+        "fresh_hours": 72,
+        "stale_hours": 120,
+        "http_status": 200,
+        "latency_ms": 134,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest VIIRS NOAA-20 Surface Reflectance granule is within the expected publishing window."
+      },
+      {
+        "id": "cmr-hls-hlss30",
+        "name": "HLS Sentinel-2 (HLSS30)",
+        "provider": "NASA Earthdata CMR",
+        "collection": "HLSS30.v2.0",
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2021957295-LPCLOUD&page_size=5&sort_key=-start_date",
+        "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2021957295-LPCLOUD",
+        "description": "Newest Harmonized Landsat Sentinel-2 HLSS30 v2.0 granule from LP DAAC.",
+        "status": "fresh",
+        "age_hours": 48.11,
+        "latest_datetime": "2026-12-17T23:42:29Z",
+        "published": null,
+        "updated": "2026-12-19T01:37:26Z",
+        "granule_id": "HLS.S30.T57KVS.2026351T233811.v2.0",
+        "fresh_hours": 72,
+        "stale_hours": 144,
+        "http_status": 200,
+        "latency_ms": 115,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest HLS Sentinel-2 (HLSS30) granule is within the expected publishing window."
+      },
+      {
+        "id": "earth-search-s2-l2a",
+        "name": "Sentinel-2 L2A",
+        "provider": "Element 84 Earth Search",
+        "collection": "sentinel-2-l2a",
+        "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&limit=5&sortby=-properties.datetime",
+        "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+        "description": "Newest Earth Search Sentinel-2 L2A item. This catalog sorts on properties.datetime; sortby=-datetime returns HTTP 400.",
+        "status": "fresh",
+        "age_hours": 1.63,
+        "latest_datetime": "2026-12-19T22:10:57Z",
+        "published": "2026-12-19T23:40:25Z",
+        "updated": "2026-12-19T23:40:25Z",
+        "granule_id": "S2B_45CWH_20261219_0_L2A",
+        "fresh_hours": 36,
+        "stale_hours": 72,
+        "http_status": 200,
+        "latency_ms": 571,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
+      },
+      {
+        "id": "pc-s2-l2a",
+        "name": "Sentinel-2 L2A",
+        "provider": "Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=8&sortby=-datetime&fields=id,properties.datetime,properties.created,properties.updated",
+        "source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+        "description": "Newest Planetary Computer Sentinel-2 L2A item, sorted by datetime.",
+        "status": "fresh",
+        "age_hours": 9.88,
+        "latest_datetime": "2026-12-19T13:56:01Z",
+        "published": "2026-12-19T20:03:28Z",
+        "updated": null,
+        "granule_id": "S2C_MSIL2A_20261219T135601_R110_T25VCE_20261219T151302",
+        "fresh_hours": 36,
+        "stale_hours": 72,
+        "http_status": 200,
+        "latency_ms": 168,
+        "checked_at": "2026-12-19T23:48:49Z",
+        "error": null,
+        "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
+      }
+    ]
+  }
 }
