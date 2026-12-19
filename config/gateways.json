@@ -2,6 +2,7 @@
   "user_agent": "eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)",
   "timeout_seconds": 15,
   "max_body_bytes": 8192,
+  "freshness_max_body_bytes": 262144,
   "history_limit_per_vantage": 672,
   "spark_points": 48,
   "cadence_minutes": 15,
@@ -127,6 +128,80 @@
       "expected_statuses": [200],
       "expect_json": false,
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL."
+    }
+  ],
+  "freshness": [
+    {
+      "id": "cdse-s2-l2a",
+      "name": "Sentinel-2 L2A",
+      "provider": "Copernicus CDSE",
+      "collection": "sentinel-2-l2a",
+      "parser": "stac",
+      "url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a/items?limit=8&sortby=-datetime&fields=id,properties.datetime,properties.start_datetime,properties.created,properties.updated,properties.published",
+      "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a",
+      "fresh_hours": 36,
+      "stale_hours": 72,
+      "description": "Newest CDSE Sentinel-2 Level-2A item, sorted by acquisition datetime."
+    },
+    {
+      "id": "cdse-s1-grd",
+      "name": "Sentinel-1 GRD",
+      "provider": "Copernicus CDSE",
+      "collection": "sentinel-1-grd",
+      "parser": "stac",
+      "url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd/items?limit=8&sortby=-datetime&fields=id,properties.datetime,properties.start_datetime,properties.created,properties.updated,properties.published",
+      "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd",
+      "fresh_hours": 36,
+      "stale_hours": 72,
+      "description": "Newest CDSE Sentinel-1 GRD item, sorted by acquisition datetime."
+    },
+    {
+      "id": "cmr-viirs-vj109ga",
+      "name": "VIIRS NOAA-20 Surface Reflectance",
+      "provider": "NASA Earthdata CMR",
+      "collection": "VJ109GA.002",
+      "parser": "cmr",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2631841524-LPCLOUD&page_size=8&sort_key=-start_date",
+      "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2631841524-LPCLOUD",
+      "fresh_hours": 72,
+      "stale_hours": 120,
+      "description": "Newest VJ109GA daily granule. time_start is midnight UTC, so a healthy yesterday granule can be nearly 48 hours old. SNPP VNP09GA stopped updating in this catalog on 2026-11-02, so this stream uses the currently publishing NOAA-20 collection."
+    },
+    {
+      "id": "cmr-hls-hlss30",
+      "name": "HLS Sentinel-2 (HLSS30)",
+      "provider": "NASA Earthdata CMR",
+      "collection": "HLSS30.v2.0",
+      "parser": "cmr",
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2021957295-LPCLOUD&page_size=5&sort_key=-start_date",
+      "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2021957295-LPCLOUD",
+      "fresh_hours": 72,
+      "stale_hours": 144,
+      "description": "Newest Harmonized Landsat Sentinel-2 HLSS30 v2.0 granule from LP DAAC."
+    },
+    {
+      "id": "earth-search-s2-l2a",
+      "name": "Sentinel-2 L2A",
+      "provider": "Element 84 Earth Search",
+      "collection": "sentinel-2-l2a",
+      "parser": "stac",
+      "url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&limit=5&sortby=-properties.datetime",
+      "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+      "fresh_hours": 36,
+      "stale_hours": 72,
+      "description": "Newest Earth Search Sentinel-2 L2A item. This catalog sorts on properties.datetime; sortby=-datetime returns HTTP 400."
+    },
+    {
+      "id": "pc-s2-l2a",
+      "name": "Sentinel-2 L2A",
+      "provider": "Microsoft Planetary Computer",
+      "collection": "sentinel-2-l2a",
+      "parser": "stac",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=8&sortby=-datetime&fields=id,properties.datetime,properties.created,properties.updated",
+      "source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+      "fresh_hours": 36,
+      "stale_hours": 72,
+      "description": "Newest Planetary Computer Sentinel-2 L2A item, sorted by datetime."
     }
   ]
 }

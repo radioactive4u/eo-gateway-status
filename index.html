@@ -11,7 +11,7 @@
   <link rel="alternate" type="application/rss+xml" title="EO Gateway Status incidents" href="rss.xml">
 </head>
 <body>
-  <a class="skip" href="#gateways">Skip to gateways</a>
+  <a class="skip" href="#freshness">Skip to data freshness</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <div class="brand">
@@ -24,7 +24,8 @@
       <p class="lede">
         Independent, read-only checks of open Earth-observation data gateways.
         Built for people running automated, cloud-native GIS pipelines who want a shared signal
-        when a gateway is slow, sending people to sign in, or confirmed unreachable.
+        when a gateway is slow, sending people to sign in, confirmed unreachable, or still
+        answering HTTP 200 while the newest granule has gone stale.
         Official status pages and support channels below remain the authoritative source.
       </p>
       <a class="source-link" href="https://github.com/radioactive4u/eo-gateway-status">View source</a>
@@ -70,8 +71,20 @@
           <li><strong>Degraded</strong> — one check failed. A single miss is not an outage.</li>
           <li><strong>Regional</strong> — only one vantage point is failing. The gateway is still responding from somewhere else, which often means a CDN, network, or source-IP issue.</li>
           <li><strong>Down</strong> — two or more consecutive failures. When more than one vantage is reporting, every active vantage is failing.</li>
+          <li><strong>Fresh / Delayed / Stale</strong> — the catalog answered, and the newest granule is inside, behind, or well past that stream’s usual publishing window.</li>
         </ul>
       </details>
+
+      <section id="freshness" aria-labelledby="freshness-title">
+        <div class="section-head">
+          <h2 id="freshness-title">Data Freshness</h2>
+          <p id="freshness-note">
+            Reachable but stale monitor. Each row is the newest granule a public catalog returned,
+            even when the gateway HTTP check is healthy.
+          </p>
+        </div>
+        <div id="freshness-table"></div>
+      </section>
 
       <section id="gateways" aria-labelledby="gateways-title">
         <div class="section-head">
@@ -86,7 +99,8 @@
           <h2 id="incidents-title">Recent state changes</h2>
           <p>
             The <a href="rss.xml">incident feed</a> stays quiet.
-            It publishes only when a gateway becomes down, and when that confirmed outage returns to operational.
+            It publishes when a gateway becomes down, when that confirmed outage returns to operational,
+            when a data stream becomes stale, and when a stale stream recovers.
           </p>
         </div>
         <ol id="incident-list"></ol>
@@ -100,8 +114,9 @@
           Probes are deliberately small so they can run in public every fifteen minutes without becoming a burden.
         </p>
         <ul>
-          <li>One read-only request per gateway. No retries, no parallel bursts, and no payload downloads.</li>
-          <li>Responses are capped at 8 KB. The timeout is 15 seconds.</li>
+          <li>One read-only request per gateway, plus one catalog search per freshness stream. No retries, no parallel bursts, and no payload downloads.</li>
+          <li>Gateway responses are capped at 8 KB. Freshness searches allow a larger JSON body because catalog records include geometry. The timeout is 15 seconds.</li>
+          <li>Freshness searches are unauthenticated STAC or CMR queries. Timestamps in the future are ignored.</li>
           <li>Every request sends <code>eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)</code>.</li>
           <li>A single failure stays at degraded. Down requires two consecutive failures, and with multiple vantages it requires every active vantage to be down.</li>
           <li>Expected sign-in redirects count as healthy. HTTP 429 is recorded as rate limiting. HTTP 502, 503, and 504 are recorded as gateway errors.</li>

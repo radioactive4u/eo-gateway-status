@@ -335,11 +335,81 @@ main { padding: 1.4rem 0 3rem; }
   letter-spacing: 0.02em;
 }
 
-.badge.operational { color: var(--ok-fg); background: var(--ok-bg); }
-.badge.degraded { color: var(--deg-fg); background: var(--deg-bg); }
+.badge.operational,
+.badge.fresh { color: var(--ok-fg); background: var(--ok-bg); }
+.badge.degraded,
+.badge.delayed { color: var(--deg-fg); background: var(--deg-bg); }
 .badge.regional { color: var(--reg-fg); background: var(--reg-bg); }
-.badge.down { color: var(--down-fg); background: var(--down-bg); }
+.badge.down,
+.badge.stale,
+.badge.error { color: var(--down-fg); background: var(--down-bg); }
 .badge.unknown { color: var(--unknown-fg); background: var(--unknown-bg); }
+
+#freshness { margin: 0 0 1.6rem; }
+
+.freshness-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.freshness-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.85rem 1rem 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.freshness-table th,
+.freshness-table td {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.freshness-table th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.freshness-table .collection,
+.freshness-table .stamp,
+.freshness-table .age {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.freshness-table .stamp,
+.freshness-table .age {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.freshness-table tr.stale td:first-child,
+.freshness-table tr.error td:first-child,
+.freshness-table tr.stale,
+.freshness-table tr.error {
+  box-shadow: inset 3px 0 0 var(--down-fg);
+}
+
+.freshness-table tr.delayed td:first-child,
+.freshness-table tr.delayed {
+  box-shadow: inset 3px 0 0 var(--deg-fg);
+}
+
+.freshness-table tr.fresh td:first-child,
+.freshness-table tr.fresh {
+  box-shadow: inset 3px 0 0 var(--ok-fg);
+}
 
 .summary,
 .description,
@@ -497,5 +567,39 @@ main { padding: 1.4rem 0 3rem; }
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+  }
+
+  .freshness-table,
+  .freshness-table thead,
+  .freshness-table tbody,
+  .freshness-table th,
+  .freshness-table td,
+  .freshness-table tr {
+    display: block;
+  }
+
+  .freshness-table thead { display: none; }
+
+  .freshness-table caption {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem 0.55rem;
+  }
+
+  .freshness-table tr {
+    padding: 0.7rem 0.95rem 0.85rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .freshness-table tr.fresh td:first-child,
+  .freshness-table tr.delayed td:first-child,
+  .freshness-table tr.stale td:first-child,
+  .freshness-table tr.error td:first-child {
+    box-shadow: none;
+  }
+
+  .freshness-table td {
+    border: 0;
+    padding: 0.15rem 0;
   }
 }

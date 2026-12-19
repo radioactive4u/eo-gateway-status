@@ -40,7 +40,7 @@ def load_state(status_path: Path, history_path: Path) -> tuple[dict, dict]:
             "vantages": {},
         },
     )
-    history = load_json(history_path, {"schema_version": 1, "gateways": {}})
+    history = load_json(history_path, {"schema_version": 1, "gateways": {}, "freshness": {}})
     return status, history
 
 

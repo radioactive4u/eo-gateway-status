@@ -25,11 +25,20 @@ const HEADLINE = {
   unknown: "Waiting for a fresh check",
 };
 
+const FRESHNESS_LABEL = {
+  fresh: "Fresh",
+  delayed: "Delayed",
+  stale: "Stale",
+  error: "Error",
+  unknown: "Unknown",
+};
+
 const banner = document.querySelector("#banner");
 const bannerTitle = document.querySelector("#banner-title");
 const bannerDetail = document.querySelector("#banner-detail");
 const bannerMeta = document.querySelector("#banner-meta");
 const groupsRoot = document.querySelector("#gateway-groups");
+const freshnessRoot = document.querySelector("#freshness-table");
 const incidentList = document.querySelector("#incident-list");
 
 function el(tag, className, text) {
@@ -89,8 +98,19 @@ function uptimeLabel(view, limit) {
 }
 
 function badge(status) {
-  const node = el("span", `badge ${status || "unknown"}`, STATUS_LABEL[status] || status || "Unknown");
+  const node = el("span", `badge ${status || "unknown"}`, STATUS_LABEL[status] || FRESHNESS_LABEL[status] || status || "Unknown");
   return node;
+}
+
+function freshnessBadge(status) {
+  return el("span", `badge ${status || "unknown"}`, FRESHNESS_LABEL[status] || status || "Unknown");
+}
+
+function formatAgeHours(age) {
+  if (age == null || Number.isNaN(Number(age))) return "—";
+  const hours = Number(age);
+  if (hours < 72) return `${hours.toFixed(1)}h ago`;
+  return `${(hours / 24).toFixed(1)}d ago`;
 }
 
 function countLine(overall) {
@@ -211,6 +231,67 @@ function renderCard(gateway, limit, staleAfterMinutes) {
   return card;
 }
 
+function renderFreshness(status) {
+  freshnessRoot.replaceChildren();
+  const freshness = status.freshness || {};
+  const streams = freshness.streams || [];
+  if (!streams.length) {
+    freshnessRoot.append(el("p", "empty", "Freshness checks have not reported yet."));
+    return;
+  }
+  const table = document.createElement("table");
+  table.className = "freshness-table";
+  const caption = document.createElement("caption");
+  const overall = freshness.overall || {};
+  caption.textContent = overall.status
+    ? `Catalog freshness is ${FRESHNESS_LABEL[overall.status] || overall.status}.`
+    : "Latest granule timestamps from public catalogs.";
+  table.append(caption);
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Stream", "Provider", "Latest granule (UTC)", "Age", "Status", "Source"].forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    headRow.append(cell);
+  });
+  head.append(headRow);
+  table.append(head);
+  const body = document.createElement("tbody");
+  streams.forEach((stream) => {
+    const row = document.createElement("tr");
+    row.className = stream.status || "unknown";
+    const name = document.createElement("td");
+    name.append(el("strong", null, stream.name || stream.id));
+    if (stream.collection) name.append(el("div", "collection", stream.collection));
+    const provider = el("td", null, stream.provider || "");
+    const latest = el(
+      "td",
+      "stamp",
+      stream.latest_datetime ? formatUtc(stream.latest_datetime) : "—",
+    );
+    const age = el("td", "age", formatAgeHours(stream.age_hours));
+    const statusCell = document.createElement("td");
+    statusCell.append(freshnessBadge(stream.status));
+    const source = document.createElement("td");
+    if (stream.source_url) {
+      const link = document.createElement("a");
+      link.href = stream.source_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = stream.collection || "Collection";
+      source.append(link);
+    } else {
+      source.textContent = "—";
+    }
+    row.append(name, provider, latest, age, statusCell, source);
+    if (stream.error) row.title = stream.error;
+    body.append(row);
+  });
+  table.append(body);
+  freshnessRoot.append(table);
+}
+
 function renderGateways(status) {
   groupsRoot.replaceChildren();
   const staleAfter = status.stale_after_minutes || 60;
@@ -267,7 +348,7 @@ function renderIncidents(status) {
       el(
         "span",
         "transition",
-        `${STATUS_LABEL[transition.from_status] || transition.from_status} → ${STATUS_LABEL[transition.to_status] || transition.to_status}`,
+        `${STATUS_LABEL[transition.from_status] || FRESHNESS_LABEL[transition.from_status] || transition.from_status} → ${STATUS_LABEL[transition.to_status] || FRESHNESS_LABEL[transition.to_status] || transition.to_status}`,
       ),
     );
     if (transition.rss) top.append(el("span", "feed-flag", "In the incident feed"));
@@ -279,6 +360,7 @@ function renderIncidents(status) {
 
 function render(status) {
   renderBanner(status);
+  renderFreshness(status);
   renderGateways(status);
   renderIncidents(status);
 }

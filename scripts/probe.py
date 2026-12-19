@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+from freshness import parse_freshness_body
 from status_logic import (
     apply_snapshot,
     classify_result,
@@ -140,14 +141,71 @@ def probe_gateway(gateway: dict, *, timeout: float, max_body: int, user_agent: s
     }
 
 
-def build_snapshot(config: dict, vantage: dict, results: list[dict], checked_at: str) -> dict:
-    return {
+def probe_freshness_stream(
+    stream: dict,
+    *,
+    timeout: float,
+    max_body: int,
+    user_agent: str,
+    now,
+) -> dict:
+    """Search one public catalog for the newest granule. Read-only GET, no auth."""
+    measured = probe_url(
+        stream["url"],
+        timeout=timeout,
+        max_body=max_body,
+        user_agent=user_agent,
+    )
+    result = {
+        "id": stream["id"],
+        "http_status": measured["http_status"],
+        "latency_ms": measured["latency_ms"],
+        "granule_id": None,
+        "latest_datetime": None,
+        "published": None,
+        "updated": None,
+        "error": measured["error"],
+    }
+    if measured["error_kind"]:
+        result["error"] = measured["error"] or measured["error_kind"]
+        return result
+    if measured["http_status"] != 200:
+        result["error"] = f"HTTP {measured['http_status']}"
+        return result
+    body = measured["body"] or b""
+    if len(body) >= max_body:
+        result["error"] = "freshness response exceeded the body cap"
+        return result
+    try:
+        parsed = parse_freshness_body(stream.get("parser") or "stac", body, now)
+    except ValueError as exc:
+        result["error"] = redact(str(exc))
+        return result
+    if not parsed:
+        result["error"] = "no valid granule timestamp"
+        return result
+    result.update(parsed)
+    result["error"] = None
+    return result
+
+
+def build_snapshot(
+    config: dict,
+    vantage: dict,
+    results: list[dict],
+    checked_at: str,
+    freshness: list[dict] | None = None,
+) -> dict:
+    snapshot = {
         "schema_version": 1,
         "generator": "eo-gateway-status/1.0",
         "vantage": vantage,
         "checked_at": checked_at,
         "results": results,
     }
+    if freshness is not None:
+        snapshot["freshness"] = freshness
+    return snapshot
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -194,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     timeout = float(args.timeout if args.timeout is not None else config.get("timeout_seconds", 15))
     max_body = int(config.get("max_body_bytes", 8192))
-    checked_at = format_utc(utc_now())
+    freshness_max_body = int(config.get("freshness_max_body_bytes", 262144))
+    checked_moment = utc_now()
+    checked_at = format_utc(checked_moment)
     results = []
     for gateway in config["gateways"]:
         result = probe_gateway(
@@ -208,7 +268,30 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"{result['id']} {result['classification']} http={http_status} {result['latency_ms']}ms"
         )
-    snapshot = build_snapshot(config, vantage, results, checked_at)
+    freshness_results = []
+    for stream in config.get("freshness") or []:
+        observed = probe_freshness_stream(
+            stream,
+            timeout=timeout,
+            max_body=freshness_max_body,
+            user_agent=user_agent,
+            now=checked_moment,
+        )
+        freshness_results.append(observed)
+        http_status = observed["http_status"] if observed["http_status"] is not None else "-"
+        stamp = observed.get("latest_datetime") or "-"
+        print(
+            f"freshness {observed['id']} http={http_status} "
+            f"{observed['latency_ms']}ms latest={stamp}"
+            + (f" error={observed['error']}" if observed.get("error") else "")
+        )
+    snapshot = build_snapshot(
+        config,
+        vantage,
+        results,
+        checked_at,
+        freshness_results if config.get("freshness") else None,
+    )
     if args.snapshot_out:
         write_text_atomic(args.snapshot_out, dump_json(snapshot))
         print(f"wrote {args.snapshot_out}")
