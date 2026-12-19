@@ -9,7 +9,8 @@ Network I/O lives in probe.py. Everything here is deterministic:
 - With two or more fresh vantages, exactly one failing vantage is ``regional``.
   The gateway is ``down`` only when every fresh vantage is ``down``.
 - RSS entries are written only for a transition to ``down`` and for a return
-  from ``down`` to ``operational``.
+  from ``down`` to ``operational``. Freshness entries are written when a
+  stream becomes ``stale``, and when a stale stream recovers.
 """
 
 from __future__ import annotations
@@ -339,6 +340,35 @@ def snapshot_already_applied(status: dict, history: dict, snapshot: dict, config
             return False
         if state.get("checked_at") != checked_at:
             return False
+    freshness_results = [
+        item
+        for item in snapshot.get("freshness") or []
+        if isinstance(item, dict) and item.get("id")
+    ]
+    if freshness_results:
+        known_streams = {
+            stream["id"] for stream in config.get("freshness") or [] if stream.get("id")
+        }
+        hist_freshness = (history or {}).get("freshness") or {}
+        previous_streams = {
+            stream["id"]: stream
+            for stream in ((status or {}).get("freshness") or {}).get("streams") or []
+            if isinstance(stream, dict) and stream.get("id")
+        }
+        matched = False
+        for item in freshness_results:
+            stream_id = str(item["id"])
+            if known_streams and stream_id not in known_streams:
+                continue
+            matched = True
+            points = hist_freshness.get(stream_id) or []
+            state = previous_streams.get(stream_id) or {}
+            if not points or points[-1].get("checked_at") != checked_at:
+                return False
+            if state.get("checked_at") != checked_at:
+                return False
+        if not matched:
+            return False
     return True
 
 
@@ -499,8 +529,19 @@ def apply_snapshot(
         if gateway_id not in known:
             del hist_gateways[gateway_id]
 
-    transitions: list[dict] = []
-    seen: set[str] = set()
+    freshness_doc, freshness_transitions = apply_freshness(
+        status,
+        history,
+        snapshot,
+        config,
+        checked_at=checked_at,
+        now=now,
+        limit=limit,
+    )
+    new_transitions.extend(freshness_transitions)
+
+    transitions = []
+    seen = set()
     for item in list(status.get("transitions") or []) + new_transitions:
         if not isinstance(item, dict):
             continue
@@ -527,7 +568,161 @@ def apply_snapshot(
         "gateways": new_gateways,
         "transitions": transitions,
     }
+    if freshness_doc is not None:
+        new_status["freshness"] = freshness_doc
+    elif isinstance(status.get("freshness"), dict):
+        new_status["freshness"] = status["freshness"]
     return new_status, history, new_transitions, True
+
+
+def apply_freshness(
+    status: dict,
+    history: dict,
+    snapshot: dict,
+    config: dict,
+    *,
+    checked_at: str,
+    now: datetime,
+    limit: int,
+) -> tuple[dict | None, list[dict]]:
+    """Fold catalog freshness observations into status and history.
+
+    Gateway-only snapshots leave the previous freshness section untouched.
+    """
+    from freshness import (
+        age_hours,
+        classify_age,
+        freshness_rss_event,
+        freshness_summary,
+        parse_optional_utc,
+        stream_summary,
+    )
+
+    streams_cfg = [item for item in config.get("freshness") or [] if isinstance(item, dict) and item.get("id")]
+    raw_results = [
+        item for item in snapshot.get("freshness") or [] if isinstance(item, dict) and item.get("id")
+    ]
+    if not streams_cfg:
+        history.pop("freshness", None)
+        return None, []
+    if not raw_results:
+        previous = status.get("freshness")
+        return previous if isinstance(previous, dict) else None, []
+
+    known = {stream["id"]: stream for stream in streams_cfg}
+    results = {str(item["id"]): item for item in raw_results if str(item["id"]) in known}
+    previous_streams = {
+        stream["id"]: stream
+        for stream in ((status.get("freshness") or {}).get("streams") or [])
+        if isinstance(stream, dict) and stream.get("id")
+    }
+    stored = history.get("freshness")
+    if not isinstance(stored, dict):
+        stored = {}
+    history["freshness"] = stored
+
+    published: list[dict] = []
+    transitions: list[dict] = []
+    checked_moment = parse_utc(checked_at)
+    for stream in streams_cfg:
+        stream_id = stream["id"]
+        previous = previous_streams.get(stream_id) or {}
+        result = results.get(stream_id)
+        if result is None:
+            if previous:
+                published.append(previous)
+            continue
+
+        latest = parse_optional_utc(result.get("latest_datetime"))
+        published_at = parse_optional_utc(result.get("published"))
+        updated_at = parse_optional_utc(result.get("updated"))
+        if published_at is not None and published_at > checked_moment:
+            published_at = None
+        if updated_at is not None and updated_at > checked_moment:
+            updated_at = None
+        error = redact(result.get("error"))
+        age = None
+        granule_status = "error"
+        if latest is not None and latest <= checked_moment and not error:
+            age = age_hours(latest, checked_moment)
+            granule_status = classify_age(
+                age,
+                float(stream.get("fresh_hours", 36)),
+                float(stream.get("stale_hours", 72)),
+            )
+        elif latest is not None and latest > checked_moment and not error:
+            error = "newest granule timestamp is in the future"
+        elif not error:
+            error = "no valid granule timestamp"
+
+        point = {
+            "checked_at": checked_at,
+            "status": granule_status,
+            "age_hours": age,
+            "latest_datetime": None if latest is None else format_utc(latest),
+            "granule_id": result.get("granule_id"),
+        }
+        existing = list(stored.get(stream_id) or [])
+        if existing and existing[-1].get("checked_at") == checked_at:
+            points = existing
+        else:
+            points = (existing + [point])[-limit:]
+        stored[stream_id] = points
+        last = points[-1]
+        view = {
+            "id": stream_id,
+            "name": stream["name"],
+            "provider": stream["provider"],
+            "collection": stream.get("collection") or "",
+            "url": stream.get("url"),
+            "source_url": stream.get("source_url") or stream.get("url"),
+            "description": stream.get("description") or "",
+            "status": last.get("status") or granule_status,
+            "age_hours": last.get("age_hours"),
+            "latest_datetime": last.get("latest_datetime"),
+            "published": None if published_at is None else format_utc(published_at),
+            "updated": None if updated_at is None else format_utc(updated_at),
+            "granule_id": last.get("granule_id"),
+            "fresh_hours": stream.get("fresh_hours"),
+            "stale_hours": stream.get("stale_hours"),
+            "http_status": result.get("http_status"),
+            "latency_ms": result.get("latency_ms"),
+            "checked_at": last.get("checked_at"),
+            "error": error,
+            "summary": stream_summary(
+                last.get("status") or granule_status,
+                last.get("age_hours"),
+                stream["name"],
+            ),
+        }
+        previous_status = previous.get("status") if previous else None
+        if previous and previous_status and previous_status != view["status"]:
+            kind = freshness_rss_event(previous_status, view["status"])
+            transitions.append(
+                {
+                    "id": f"freshness-{stream_id}-{checked_at}-{view['status']}",
+                    "kind": kind,
+                    "rss": kind is not None,
+                    "stream_id": stream_id,
+                    "gateway_id": stream_id,
+                    "gateway_name": f"{stream['name']} ({stream['provider']})",
+                    "from_status": previous_status,
+                    "to_status": view["status"],
+                    "at": checked_at,
+                    "summary": view["summary"],
+                }
+            )
+        published.append(view)
+
+    for stream_id in list(stored):
+        if stream_id not in known:
+            del stored[stream_id]
+
+    return {
+        "checked_at": checked_at,
+        "overall": freshness_summary(published),
+        "streams": published,
+    }, transitions
 
 
 def _xml(value: object) -> str:
@@ -542,17 +737,23 @@ def render_rss(status: dict, *, page_url: str, feed_url: str, title: str = "EO G
         last_build = format_datetime(utc_now())
     description = (
         "Incident feed for open Earth Observation data gateways. "
-        "An entry is published only when a gateway becomes down, or when a "
-        "confirmed outage returns to operational. Single-check blips and "
-        "regional splits are omitted."
+        "An entry is published when a gateway becomes down, when a confirmed "
+        "outage returns to operational, when a data stream becomes stale, or "
+        "when a stale stream recovers. Single-check blips and regional splits "
+        "are omitted."
     )
     items: list[str] = []
     for transition in reversed(status.get("transitions") or []):
         if not transition.get("rss"):
             continue
         name = transition.get("gateway_name") or transition.get("gateway_id")
-        if transition.get("kind") == "recovered":
+        kind = transition.get("kind")
+        if kind == "recovered":
             item_title = f"Recovered: {name}"
+        elif kind == "stale":
+            item_title = f"Data stale: {name}"
+        elif kind == "freshness_recovered":
+            item_title = f"Freshness recovered: {name}"
         else:
             item_title = f"Confirmed outage: {name}"
         guid = f"{page_url}#{transition.get('id')}"

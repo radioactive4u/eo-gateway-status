@@ -35,6 +35,25 @@ Two URLs differ from the obvious first guess, on purpose:
 
 Endpoints live in [`config/gateways.json`](config/gateways.json).
 
+## Data freshness
+
+HTTP 200 is not the same as a current archive. A publishing backlog can leave a catalog reachable while the newest granule is days old. Alongside the gateway probes, the monitor runs one unauthenticated catalog search per stream and records the newest valid granule.
+
+| Stream | Catalog | Healthy window |
+| --- | --- | --- |
+| Sentinel-2 L2A | Copernicus CDSE STAC `sentinel-2-l2a` | fresh ≤ 36h, stale > 72h |
+| Sentinel-1 GRD | Copernicus CDSE STAC `sentinel-1-grd` | fresh ≤ 36h, stale > 72h |
+| VIIRS NOAA-20 surface reflectance | NASA CMR `VJ109GA.002` | fresh ≤ 72h, stale > 120h |
+| HLS Sentinel-2 | NASA CMR `HLSS30` v2.0 | fresh ≤ 72h, stale > 144h |
+| Sentinel-2 L2A | Element 84 Earth Search | fresh ≤ 36h, stale > 72h |
+| Sentinel-2 L2A | Microsoft Planetary Computer | fresh ≤ 36h, stale > 72h |
+
+Age uses the acquisition timestamp (`datetime` or CMR `time_start`). `published` and `updated` are stored when the catalog returns them. Timestamps in the future are ignored, and the search asks for several newest records so one bad timestamp cannot hide the real latest granule.
+
+VIIRS daily granules use midnight UTC as `time_start`, so a healthy “yesterday” granule can already be almost 48 hours old. That is why the VIIRS window is wider than Sentinel-2. SNPP `VNP09GA` currently stops at 2026-11-02 in CMR, so the VIIRS stream uses the NOAA-20 collection that is still publishing.
+
+`data/status.json` keeps every existing gateway field and adds a `freshness` section. `data/history.json` keeps a freshness window per stream. `rss.xml` adds an entry when a stream becomes **stale**, and when a stale stream recovers to fresh or delayed.
+
 ## How a status is decided
 
 Each check is one of:
@@ -91,7 +110,7 @@ A vantage with no check inside four probe intervals (60 minutes at the default c
 
 `data/history.json` keeps that window per gateway, per vantage.
 
-`rss.xml` publishes an entry only when a gateway becomes **down**, and when a confirmed outage returns to **operational**. A single blip and a regional split do not enter the feed.
+`rss.xml` publishes an entry when a gateway becomes **down**, when a confirmed outage returns to **operational**, when a data stream becomes **stale**, and when a stale stream recovers. A single blip and a regional split do not enter the feed.
 
 ## For gateway maintainers
 
@@ -101,7 +120,8 @@ Probe hygiene:
 
 - Read-only `GET` only. Redirects are not followed, so a login redirect stays a redirect.
 - One attempt. No retries and no parallel fan-out.
-- 15-second timeout and an 8 KB body cap.
+- 15-second timeout. Gateway responses are capped at 8 KB. Freshness catalog searches allow a larger JSON body, currently 256 KB, because STAC and CMR records include geometry.
+- Freshness searches use public STAC or CMR endpoints and do not send credentials.
 - User-Agent on every request: `eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)`
 - Default cadence is every 15 minutes, from one GitHub-hosted runner unless another vantage is added.
 - Expected Earthdata Login redirects on protected gateways count as healthy.
@@ -176,7 +196,7 @@ The default `--vantage` is `us-github-actions` with the label `US (GitHub Action
 ## Layout
 
 ```
-config/gateways.json          Probe targets and cadence
+config/gateways.json          Probe targets, freshness streams, and cadence
 scripts/probe.py              One vantage, one pass
 scripts/merge_vantage.py      Fold an external snapshot into the shared files
 scripts/status_logic.py       Failure classes, streaks, rollup, RSS
