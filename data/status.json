@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T01:32:45Z",
+  "generated_at": "2026-12-20T01:47:07Z",
   "cadence_minutes": 15,
   "stale_after_minutes": 60,
   "history_limit_per_vantage": 672,
@@ -25,11 +25,11 @@
     }
   ],
   "overall": {
-    "status": "degraded",
+    "status": "down",
     "operational": 9,
-    "degraded": 1,
+    "degraded": 0,
     "regional": 0,
-    "down": 0,
+    "down": 1,
     "unknown": 0
   },
   "vantages": {
@@ -45,7 +45,7 @@
       "label": "US (GitHub Actions)",
       "region": "us",
       "country": "US",
-      "last_seen": "2026-12-20T01:32:24Z"
+      "last_seen": "2026-12-20T01:46:47Z"
     }
   },
   "gateways": [
@@ -105,13 +105,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 349,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 569,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -183,6 +183,13 @@
               "http_status": 200,
               "latency_ms": 349,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 569,
+              "healthy": true
             }
           ]
         }
@@ -244,13 +251,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 160,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 152,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -322,6 +329,13 @@
               "http_status": 200,
               "latency_ms": 160,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 152,
+              "healthy": true
             }
           ]
         }
@@ -383,13 +397,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 202,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 220,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -461,6 +475,13 @@
               "http_status": 200,
               "latency_ms": 202,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 220,
+              "healthy": true
             }
           ]
         }
@@ -522,13 +543,13 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 302,
-          "latency_ms": 181,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 218,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -600,6 +621,13 @@
               "http_status": 302,
               "latency_ms": 181,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "auth_redirect",
+              "http_status": 302,
+              "latency_ms": 218,
+              "healthy": true
             }
           ]
         }
@@ -661,13 +689,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 287,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 271,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -739,6 +767,13 @@
               "http_status": 200,
               "latency_ms": 287,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 271,
+              "healthy": true
             }
           ]
         }
@@ -800,13 +835,13 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 307,
-          "latency_ms": 204,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 184,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -878,6 +913,13 @@
               "http_status": 307,
               "latency_ms": 204,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "auth_redirect",
+              "http_status": 307,
+              "latency_ms": 184,
+              "healthy": true
             }
           ]
         }
@@ -939,13 +981,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 758,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 744,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -1017,6 +1059,13 @@
               "http_status": 200,
               "latency_ms": 758,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 744,
+              "healthy": true
             }
           ]
         }
@@ -1078,13 +1127,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 749,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 268,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -1156,6 +1205,13 @@
               "http_status": 200,
               "latency_ms": 749,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 268,
+              "healthy": true
             }
           ]
         }
@@ -1217,13 +1273,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 102,
-          "checked_at": "2026-12-20T01:32:24Z",
+          "latency_ms": 116,
+          "checked_at": "2026-12-20T01:46:47Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 10,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -1295,6 +1351,13 @@
               "http_status": 200,
               "latency_ms": 102,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 116,
+              "healthy": true
             }
           ]
         }
@@ -1307,8 +1370,8 @@
       "provider": "NOAA",
       "url": "https://coastwatch.noaa.gov/erddap/version",
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL.",
-      "status": "degraded",
-      "summary": "One failed check. A single miss is not treated as an outage.",
+      "status": "down",
+      "summary": "Two or more failed checks in a row.",
       "vantages": {
         "us-east": {
           "label": "US East",
@@ -1353,16 +1416,16 @@
           "label": "US (GitHub Actions)",
           "region": "us",
           "country": "US",
-          "status": "degraded",
+          "status": "down",
           "classification": "timeout",
           "http_status": null,
-          "latency_ms": 15194,
-          "checked_at": "2026-12-20T01:32:24Z",
-          "consecutive_failures": 1,
+          "latency_ms": 15192,
+          "checked_at": "2026-12-20T01:46:47Z",
+          "consecutive_failures": 2,
           "healthy": false,
           "error": "timeout: The read operation timed out",
-          "uptime_percent": 90.0,
-          "checks_in_window": 10,
+          "uptime_percent": 81.82,
+          "checks_in_window": 11,
           "stale": false,
           "recent": [
             {
@@ -1434,6 +1497,13 @@
               "http_status": null,
               "latency_ms": 15194,
               "healthy": false
+            },
+            {
+              "checked_at": "2026-12-20T01:46:47Z",
+              "classification": "timeout",
+              "http_status": null,
+              "latency_ms": 15192,
+              "healthy": false
             }
           ]
         }
@@ -1452,10 +1522,22 @@
       "rss": false,
       "kind": null,
       "summary": "One failed check. A single miss is not treated as an outage."
+    },
+    {
+      "id": "noaa-coastwatch-2026-12-20T01:46:47Z-down",
+      "gateway_id": "noaa-coastwatch",
+      "gateway_name": "NOAA CoastWatch ERDDAP",
+      "from_status": "degraded",
+      "to_status": "down",
+      "at": "2026-12-20T01:46:47Z",
+      "vantage_id": "us-github-actions",
+      "rss": true,
+      "kind": "down",
+      "summary": "Two or more failed checks in a row."
     }
   ],
   "freshness": {
-    "checked_at": "2026-12-20T01:32:24Z",
+    "checked_at": "2026-12-20T01:46:47Z",
     "overall": {
       "status": "fresh",
       "fresh": 6,
@@ -1473,7 +1555,7 @@
         "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a",
         "description": "Newest CDSE Sentinel-2 Level-2A item, sorted by acquisition datetime.",
         "status": "fresh",
-        "age_hours": 1.78,
+        "age_hours": 2.02,
         "latest_datetime": "2026-12-19T23:45:29Z",
         "published": "2026-12-20T01:24:24Z",
         "updated": "2026-12-20T01:24:24Z",
@@ -1481,8 +1563,8 @@
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 633,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 602,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       },
@@ -1495,7 +1577,7 @@
         "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd",
         "description": "Newest CDSE Sentinel-1 GRD item, sorted by acquisition datetime.",
         "status": "fresh",
-        "age_hours": 1.95,
+        "age_hours": 2.19,
         "latest_datetime": "2026-12-19T23:35:11Z",
         "published": "2026-12-20T00:51:28Z",
         "updated": "2026-12-20T00:51:28Z",
@@ -1503,8 +1585,8 @@
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 590,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 585,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest Sentinel-1 GRD granule is within the expected publishing window."
       },
@@ -1517,7 +1599,7 @@
         "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2631841524-LPCLOUD",
         "description": "Newest VJ109GA daily granule. time_start is midnight UTC, so a healthy yesterday granule can be nearly 48 hours old. SNPP VNP09GA stopped updating in this catalog on 2026-11-02, so this stream uses the currently publishing NOAA-20 collection.",
         "status": "fresh",
-        "age_hours": 49.54,
+        "age_hours": 49.78,
         "latest_datetime": "2026-12-18T00:00:00Z",
         "published": null,
         "updated": "2026-12-19T06:35:17Z",
@@ -1525,8 +1607,8 @@
         "fresh_hours": 72,
         "stale_hours": 120,
         "http_status": 200,
-        "latency_ms": 197,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 206,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest VIIRS NOAA-20 Surface Reflectance granule is within the expected publishing window."
       },
@@ -1539,7 +1621,7 @@
         "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2021957295-LPCLOUD",
         "description": "Newest Harmonized Landsat Sentinel-2 HLSS30 v2.0 granule from LP DAAC.",
         "status": "fresh",
-        "age_hours": 25.56,
+        "age_hours": 25.8,
         "latest_datetime": "2026-12-18T23:59:00Z",
         "published": null,
         "updated": "2026-12-20T01:14:15Z",
@@ -1547,8 +1629,8 @@
         "fresh_hours": 72,
         "stale_hours": 144,
         "http_status": 200,
-        "latency_ms": 186,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 177,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest HLS Sentinel-2 (HLSS30) granule is within the expected publishing window."
       },
@@ -1561,16 +1643,16 @@
         "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
         "description": "Newest Earth Search Sentinel-2 L2A item. This catalog sorts on properties.datetime; sortby=-datetime returns HTTP 400.",
         "status": "fresh",
-        "age_hours": 1.7,
-        "latest_datetime": "2026-12-19T23:50:10Z",
-        "published": null,
-        "updated": null,
-        "granule_id": "S2B_48CWQ_20261219_2_L2A",
+        "age_hours": 1.93,
+        "latest_datetime": "2026-12-19T23:50:48Z",
+        "published": "2026-12-20T01:33:29Z",
+        "updated": "2026-12-20T01:33:29Z",
+        "granule_id": "S2B_45CVM_20261219_0_L2A",
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 223,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 230,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       },
@@ -1583,16 +1665,16 @@
         "source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
         "description": "Newest Planetary Computer Sentinel-2 L2A item, sorted by datetime.",
         "status": "fresh",
-        "age_hours": 11.61,
-        "latest_datetime": "2026-12-19T13:56:01Z",
-        "published": "2026-12-19T20:03:28Z",
+        "age_hours": 9.33,
+        "latest_datetime": "2026-12-19T16:27:09Z",
+        "published": "2026-12-20T01:40:22Z",
         "updated": null,
-        "granule_id": "S2C_MSIL2A_20261219T135601_R110_T25VCE_20261219T151302",
+        "granule_id": "S2B_MSIL2A_20261219T162709_R040_T17TPN_20261219T182251",
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 291,
-        "checked_at": "2026-12-20T01:32:24Z",
+        "latency_ms": 381,
+        "checked_at": "2026-12-20T01:46:47Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       }
