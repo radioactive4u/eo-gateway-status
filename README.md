@@ -2,6 +2,10 @@
 
 Independent, read-only status signal for open Earth Observation data gateways and public bathymetry services. It is a community utility for people running automated, cloud-native GIS pipelines. It is not an official status page, and it is not a critique of any provider.
 
+Live site: <https://radioactive4u.github.io/eo-gateway-status/>
+
+GitHub Actions probes every **15 minutes** (`*/15 * * * *`) from `us-github-actions` / `US (GitHub Actions)`, commits the machine-readable feeds, and republishes the Pages site. GitHub may delay a scheduled run when hosted runners are busy.
+
 Official channels are authoritative:
 
 - [NASA Earthdata Status](https://status.earthdata.nasa.gov/)
@@ -10,9 +14,20 @@ Official channels are authoritative:
 - [Copernicus Operations Dashboard](https://operations.dashboard.copernicus.eu/index)
 - [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/)
 
-After GitHub Pages is enabled, the site is published at <https://radioactive4u.github.io/eo-gateway-status/>.
+## Status page tabs
 
-## What it checks
+The dashboard has two clickable tabs:
+
+| Tab | Hash | What it shows |
+| --- | --- | --- |
+| **Earth Observation** | default, or `#eo` | The 10 EO gateway probes and the Data Freshness table |
+| **Bathymetry** | `#bathymetry` | The 5 public ocean-bathymetry gateway probes |
+
+Each tab carries a status dot and count badge, so a Bathymetry outage is visible from the default Earth Observation tab. `#bathymetry` opens the Bathymetry tab directly.
+
+## Earth Observation gateway probes
+
+These 10 unauthenticated reachability checks appear on the Earth Observation tab.
 
 | Gateway | Probe | Healthy result |
 | --- | --- | --- |
@@ -27,7 +42,15 @@ After GitHub Pages is enabled, the site is published at <https://radioactive4u.g
 | Element 84 Earth Search STAC | `https://earth-search.aws.element84.com/v1` | HTTP 200 JSON |
 | NOAA CoastWatch ERDDAP | `https://coastwatch.noaa.gov/erddap/version` | HTTP 200 |
 
-The status page splits these checks across two tabs. **Earth Observation** is the default and keeps the ten gateways above plus Data Freshness. **Bathymetry** lists five public seafloor-mapping services. Each tab carries a status dot and count so a Bathymetry outage is visible from the default tab. `#bathymetry` opens that tab directly.
+Two URLs differ from the obvious first guess, on purpose:
+
+- The ASF search URL with only `output=count&maxResults=1` returns HTTP 400 until a real search field is set, and a collection-wide count is more work than a status probe should cause. The probe uses the Search API health document on the same host.
+- CoastWatch `/erddap/info/index.json` redirects to a large dataset index. The probe uses the small `/erddap/version` string.
+- LP DAAC is checked at the Cumulus protected-gateway credential URL. A login redirect is healthy. The AppEEARS product list is much larger, so it is not polled.
+
+## Bathymetry gateway probes
+
+These 5 unauthenticated metadata checks appear on the Bathymetry tab. Each probe is one read-only GET of a public WMS or ArcGIS REST metadata document. Tiles and full grids are not downloaded.
 
 | Gateway | Probe | Healthy result |
 | --- | --- | --- |
@@ -37,34 +60,42 @@ The status page splits these checks across two tabs. **Earth Observation** is th
 | EMODnet Bathymetry WMS | `https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities` | HTTP 200 |
 | AusSeabed / GA Bathymetry | `https://services.ga.gov.au/gis/rest/services/Bathymetry_Topography/MapServer?f=json` | HTTP 200 JSON |
 
-WMS GetCapabilities documents are larger than the 8 KB gateway body cap. Those probes still record HTTP status and a capped prefix; they do not download tiles or full grids. The EMODnet WMTS capabilities URL returned HTTP 403 in live checks, so the probe uses the WMS metadata endpoint. The AusSeabed GeoServer GetCapabilities document was slower and larger than the Geoscience Australia Bathymetry MapServer JSON, so the probe uses that REST metadata URL.
-
-Two URLs differ from the obvious first guess, on purpose:
-
-- The ASF search URL with only `output=count&maxResults=1` returns HTTP 400 until a real search field is set, and a collection-wide count is more work than a status probe should cause. The probe uses the Search API health document on the same host.
-- CoastWatch `/erddap/info/index.json` redirects to a large dataset index. The probe uses the small `/erddap/version` string.
-- LP DAAC is checked at the Cumulus protected-gateway credential URL. A login redirect is healthy. The AppEEARS product list is much larger, so it is not polled.
+WMS GetCapabilities documents are larger than the 8 KB gateway body cap. Those probes still record HTTP status and a capped prefix. The EMODnet WMTS capabilities URL returned HTTP 403 in live checks, so the probe uses the WMS metadata endpoint. The AusSeabed GeoServer GetCapabilities document was slower and larger than the Geoscience Australia Bathymetry MapServer JSON, so the probe uses that REST metadata URL. NOAA NCEI also publishes NOS BAG bathymetry on the same ArcGIS host; the multibeam MapServer JSON is the smaller check.
 
 Endpoints live in [`config/gateways.json`](config/gateways.json).
 
 ## Data freshness
 
-HTTP 200 is not the same as a current archive. A publishing backlog can leave a catalog reachable while the newest granule is days old. Alongside the gateway probes, the monitor runs one unauthenticated catalog search per stream and records the newest valid granule.
+HTTP 200 is not the same as a current archive. A publishing backlog can leave a catalog reachable while the newest granule is days old. Alongside the gateway probes, the monitor runs one unauthenticated catalog search per stream and records the newest valid granule. These 6 "reachable but stale" streams appear on the Earth Observation tab.
 
-| Stream | Catalog | Healthy window |
-| --- | --- | --- |
-| Sentinel-2 L2A | Copernicus CDSE STAC `sentinel-2-l2a` | fresh ≤ 36h, stale > 72h |
-| Sentinel-1 GRD | Copernicus CDSE STAC `sentinel-1-grd` | fresh ≤ 36h, stale > 72h |
-| VIIRS NOAA-20 surface reflectance | NASA CMR `VJ109GA.002` | fresh ≤ 72h, stale > 120h |
-| HLS Sentinel-2 | NASA CMR `HLSS30` v2.0 | fresh ≤ 72h, stale > 144h |
-| Sentinel-2 L2A | Element 84 Earth Search | fresh ≤ 36h, stale > 72h |
-| Sentinel-2 L2A | Microsoft Planetary Computer | fresh ≤ 36h, stale > 72h |
+| Stream | Catalog | Fresh | Delayed | Stale |
+| --- | --- | --- | --- | --- |
+| Sentinel-2 L2A | Copernicus CDSE STAC `sentinel-2-l2a` | ≤ 36h | ≤ 72h | > 72h |
+| Sentinel-1 GRD | Copernicus CDSE STAC `sentinel-1-grd` | ≤ 36h | ≤ 72h | > 72h |
+| VIIRS NOAA-20 surface reflectance | NASA CMR `VJ109GA.002` | ≤ 72h | ≤ 120h | > 120h |
+| HLS Sentinel-2 | NASA CMR `HLSS30` v2.0 | ≤ 72h | ≤ 144h | > 144h |
+| Sentinel-2 L2A | Element 84 Earth Search | ≤ 36h | ≤ 72h | > 72h |
+| Sentinel-2 L2A | Microsoft Planetary Computer | ≤ 36h | ≤ 72h | > 72h |
 
 Age uses the acquisition timestamp (`datetime` or CMR `time_start`). `published` and `updated` are stored when the catalog returns them. Timestamps in the future are ignored, and the search asks for several newest records so one bad timestamp cannot hide the real latest granule.
 
-VIIRS daily granules use midnight UTC as `time_start`, so a healthy “yesterday” granule can already be almost 48 hours old. That is why the VIIRS window is wider than Sentinel-2. SNPP `VNP09GA` currently stops at 2026-11-02 in CMR, so the VIIRS stream uses the NOAA-20 collection that is still publishing.
+VIIRS daily granules use midnight UTC as `time_start`, so a healthy "yesterday" granule can already be almost 48 hours old. That is why the VIIRS window is wider than Sentinel-2. SNPP `VNP09GA` currently stops at 2026-11-02 in CMR, so the VIIRS stream uses the NOAA-20 collection that is still publishing.
 
-`data/status.json` keeps every existing gateway field and adds a `freshness` section. `data/history.json` keeps a freshness window per stream. `rss.xml` adds an entry when a stream becomes **stale**, and when a stale stream recovers to fresh or delayed.
+## Machine-readable feeds
+
+The same files the page reads are published with the site:
+
+| Feed | Live URL | Contents |
+| --- | --- | --- |
+| Current snapshot | <https://radioactive4u.github.io/eo-gateway-status/data/status.json> | Latest gateway and freshness state, vantages, sparklines, and uptime |
+| Retained checks | <https://radioactive4u.github.io/eo-gateway-status/data/history.json> | Up to 672 checks per gateway, per vantage, plus a freshness window per stream |
+| Incident feed | <https://radioactive4u.github.io/eo-gateway-status/rss.xml> | Quiet RSS of confirmed outages, recoveries, and stale-data events |
+
+Each gateway in `data/status.json` carries a `domain` field, `"eo"` or `"bathymetry"`. Existing gateway fields stay in place. `overall` still summarizes every gateway. `overall_by_domain` is the same rollup split by tab. A missing `domain` is treated as Earth Observation.
+
+`data/status.json` includes a 48-check sparkline and a 7-day-style uptime figure per vantage. Uptime uses the retained window, up to 672 checks (about seven days at a 15-minute cadence). Fewer checks are labeled as a sample count rather than as seven days.
+
+`rss.xml` publishes an entry when a gateway becomes **down**, when a confirmed outage returns to **operational**, when a data stream becomes **stale**, and when a stale stream recovers. A single blip and a regional split do not enter the feed.
 
 ## How a status is decided
 
@@ -118,14 +149,6 @@ With one vantage, the gateway keeps that vantage's state. With two or more fresh
 
 A vantage with no check inside four probe intervals (60 minutes at the default cadence) is stale. Stale vantages are left out of the rollup. The page keeps showing them when they are the only sample, and tucks them into an inactive note once a fresher vantage is reporting.
 
-Each gateway in `data/status.json` carries a `domain` field, `"eo"` or `"bathymetry"`. Existing gateway fields stay in place. `overall` still summarizes every gateway. `overall_by_domain` is the same rollup split by tab. A missing `domain` is treated as Earth Observation.
-
-`data/status.json` is the current snapshot, including a 48-check sparkline and a 7-day-style uptime figure per vantage. Uptime uses the retained window, up to 672 checks (about seven days at a 15-minute cadence). Fewer checks are labeled as a sample count rather than as seven days.
-
-`data/history.json` keeps that window per gateway, per vantage.
-
-`rss.xml` publishes an entry when a gateway becomes **down**, when a confirmed outage returns to **operational**, when a data stream becomes **stale**, and when a stale stream recovers. A single blip and a regional split do not enter the feed.
-
 ## For gateway maintainers
 
 Please open an [issue](https://github.com/radioactive4u/eo-gateway-status/issues/new) or a pull request if you operate one of these gateways. A preferred lightweight health endpoint, a slower cadence, or a note about planned maintenance will be treated as the source of truth for that probe.
@@ -177,7 +200,7 @@ The page reads vantage labels from `status.json`, so a new vantage shows up besi
 
 ## Enable GitHub Pages
 
-The workflow file is `.github/workflows/probe-and-deploy.yml`. It runs on a 15-minute schedule, on every push to `main` (ignoring probe-data commits), and on demand. GitHub may delay the schedule when hosted runners are busy.
+The workflow file is `.github/workflows/probe-and-deploy.yml`. It runs on a 15-minute schedule, on every push to `main` (ignoring probe-data commits), and on demand.
 
 After this repository is on `main`:
 
@@ -203,7 +226,7 @@ python3 scripts/probe.py \
 python3 -m http.server 8765
 ```
 
-Then open <http://127.0.0.1:8765/>.
+Then open <http://127.0.0.1:8765/>. Use `#bathymetry` to open the Bathymetry tab.
 
 The default `--vantage` is `us-github-actions` with the label `US (GitHub Actions)`, which is what the scheduled workflow passes. Override it when the probe is not running on a GitHub-hosted runner.
 
