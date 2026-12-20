@@ -1,11 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T02:03:33Z",
+  "generated_at": "2026-12-20T02:14:23Z",
   "cadence_minutes": 15,
   "stale_after_minutes": 60,
   "history_limit_per_vantage": 672,
   "page_url": "https://radioactive4u.github.io/eo-gateway-status/",
   "feed_url": "https://radioactive4u.github.io/eo-gateway-status/rss.xml",
+  "domains": [
+    {
+      "id": "eo",
+      "title": "Earth Observation"
+    },
+    {
+      "id": "bathymetry",
+      "title": "Bathymetry"
+    }
+  ],
   "groups": [
     {
       "id": "nasa",
@@ -34,12 +44,30 @@
     }
   ],
   "overall": {
-    "status": "unknown",
-    "operational": 10,
+    "status": "operational",
+    "operational": 15,
     "degraded": 0,
     "regional": 0,
     "down": 0,
-    "unknown": 5
+    "unknown": 0
+  },
+  "overall_by_domain": {
+    "eo": {
+      "status": "operational",
+      "operational": 10,
+      "degraded": 0,
+      "regional": 0,
+      "down": 0,
+      "unknown": 0
+    },
+    "bathymetry": {
+      "status": "operational",
+      "operational": 5,
+      "degraded": 0,
+      "regional": 0,
+      "down": 0,
+      "unknown": 0
+    }
   },
   "vantages": {
     "us-github-actions": {
@@ -47,7 +75,7 @@
       "label": "US (GitHub Actions)",
       "region": "us",
       "country": "US",
-      "last_seen": "2026-12-20T02:03:27Z"
+      "last_seen": "2026-12-20T02:14:09Z"
     }
   },
   "gateways": [
@@ -69,13 +97,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 577,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 333,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -161,6 +189,13 @@
               "http_status": 200,
               "latency_ms": 577,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 333,
+              "healthy": true
             }
           ]
         }
@@ -184,13 +219,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 178,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 136,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -276,6 +311,13 @@
               "http_status": 200,
               "latency_ms": 178,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 136,
+              "healthy": true
             }
           ]
         }
@@ -299,13 +341,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 311,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 290,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -391,6 +433,13 @@
               "http_status": 200,
               "latency_ms": 311,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 290,
+              "healthy": true
             }
           ]
         }
@@ -414,13 +463,13 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 302,
-          "latency_ms": 185,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 224,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -506,6 +555,13 @@
               "http_status": 302,
               "latency_ms": 185,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "auth_redirect",
+              "http_status": 302,
+              "latency_ms": 224,
+              "healthy": true
             }
           ]
         }
@@ -529,13 +585,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 297,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 5167,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -621,6 +677,13 @@
               "http_status": 200,
               "latency_ms": 297,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 5167,
+              "healthy": true
             }
           ]
         }
@@ -644,13 +707,13 @@
           "status": "operational",
           "classification": "auth_redirect",
           "http_status": 307,
-          "latency_ms": 203,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 223,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -736,6 +799,13 @@
               "http_status": 307,
               "latency_ms": 203,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "auth_redirect",
+              "http_status": 307,
+              "latency_ms": 223,
+              "healthy": true
             }
           ]
         }
@@ -759,13 +829,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 913,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 744,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -851,6 +921,13 @@
               "http_status": 200,
               "latency_ms": 913,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 744,
+              "healthy": true
             }
           ]
         }
@@ -874,13 +951,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 171,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 222,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -966,6 +1043,13 @@
               "http_status": 200,
               "latency_ms": 171,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 222,
+              "healthy": true
             }
           ]
         }
@@ -989,13 +1073,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 151,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 93,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
           "uptime_percent": 100.0,
-          "checks_in_window": 12,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -1081,6 +1165,13 @@
               "http_status": 200,
               "latency_ms": 151,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 93,
+              "healthy": true
             }
           ]
         }
@@ -1104,13 +1195,13 @@
           "status": "operational",
           "classification": "ok",
           "http_status": 200,
-          "latency_ms": 303,
-          "checked_at": "2026-12-20T02:03:27Z",
+          "latency_ms": 252,
+          "checked_at": "2026-12-20T02:14:09Z",
           "consecutive_failures": 0,
           "healthy": true,
           "error": null,
-          "uptime_percent": 83.33,
-          "checks_in_window": 12,
+          "uptime_percent": 84.62,
+          "checks_in_window": 13,
           "stale": false,
           "recent": [
             {
@@ -1196,6 +1287,13 @@
               "http_status": 200,
               "latency_ms": 303,
               "healthy": true
+            },
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 252,
+              "healthy": true
             }
           ]
         }
@@ -1209,9 +1307,35 @@
       "provider": "GEBCO",
       "url": "https://wms.gebco.net/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
       "description": "GEBCO Web Map Service GetCapabilities. The XML document is larger than the 8 KB gateway body cap, so the probe records HTTP status and a capped prefix only.",
-      "status": "unknown",
-      "summary": "No fresh check from an active vantage.",
-      "vantages": {}
+      "status": "operational",
+      "summary": "Responding as expected from US (GitHub Actions).",
+      "vantages": {
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 949,
+          "checked_at": "2026-12-20T02:14:09Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 949,
+              "healthy": true
+            }
+          ]
+        }
+      }
     },
     {
       "id": "ncei-multibeam",
@@ -1221,9 +1345,35 @@
       "provider": "NOAA NCEI",
       "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer?f=json",
       "description": "ArcGIS REST metadata for the NCEI multibeam MapServer. The same host also serves NOS BAG bathymetry; this MapServer document is the smaller JSON check.",
-      "status": "unknown",
-      "summary": "No fresh check from an active vantage.",
-      "vantages": {}
+      "status": "operational",
+      "summary": "Responding as expected from US (GitHub Actions).",
+      "vantages": {
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 322,
+          "checked_at": "2026-12-20T02:14:09Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 322,
+              "healthy": true
+            }
+          ]
+        }
+      }
     },
     {
       "id": "chs-nonna",
@@ -1233,9 +1383,35 @@
       "provider": "Canadian Hydrographic Service",
       "url": "https://nonna-geoserver.data.chs-shc.ca/geoserver/wms?service=WMS&request=GetCapabilities",
       "description": "CHS NONNA-10 / NONNA-100 WMS GetCapabilities for Canadian Pacific and Arctic bathymetry. The capabilities document is larger than the 8 KB body cap.",
-      "status": "unknown",
-      "summary": "No fresh check from an active vantage.",
-      "vantages": {}
+      "status": "operational",
+      "summary": "Responding as expected from US (GitHub Actions).",
+      "vantages": {
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 319,
+          "checked_at": "2026-12-20T02:14:09Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 319,
+              "healthy": true
+            }
+          ]
+        }
+      }
     },
     {
       "id": "emodnet-bathymetry",
@@ -1245,9 +1421,35 @@
       "provider": "EMODnet",
       "url": "https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities",
       "description": "EMODnet Bathymetry WMS GetCapabilities. The versioned 1.3.0 request was slower in live checks, so the probe uses the unversioned capabilities URL.",
-      "status": "unknown",
-      "summary": "No fresh check from an active vantage.",
-      "vantages": {}
+      "status": "operational",
+      "summary": "Responding as expected from US (GitHub Actions).",
+      "vantages": {
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1519,
+          "checked_at": "2026-12-20T02:14:09Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 1519,
+              "healthy": true
+            }
+          ]
+        }
+      }
     },
     {
       "id": "ausseabed-bathy",
@@ -1257,9 +1459,35 @@
       "provider": "Geoscience Australia",
       "url": "https://services.ga.gov.au/gis/rest/services/Bathymetry_Topography/MapServer?f=json",
       "description": "ArcGIS REST metadata for the Geoscience Australia Australian Bathymetry and Topography MapServer used by AusSeabed. The AusSeabed GeoServer GetCapabilities document is slower and larger.",
-      "status": "unknown",
-      "summary": "No fresh check from an active vantage.",
-      "vantages": {}
+      "status": "operational",
+      "summary": "Responding as expected from US (GitHub Actions).",
+      "vantages": {
+        "us-github-actions": {
+          "label": "US (GitHub Actions)",
+          "region": "us",
+          "country": "US",
+          "status": "operational",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 700,
+          "checked_at": "2026-12-20T02:14:09Z",
+          "consecutive_failures": 0,
+          "healthy": true,
+          "error": null,
+          "uptime_percent": 100.0,
+          "checks_in_window": 1,
+          "stale": false,
+          "recent": [
+            {
+              "checked_at": "2026-12-20T02:14:09Z",
+              "classification": "ok",
+              "http_status": 200,
+              "latency_ms": 700,
+              "healthy": true
+            }
+          ]
+        }
+      }
     }
   ],
   "transitions": [
@@ -1298,10 +1526,70 @@
       "rss": true,
       "kind": "recovered",
       "summary": "Responding as expected from US (GitHub Actions)."
+    },
+    {
+      "id": "gebco-wms-2026-12-20T02:14:09Z-operational",
+      "gateway_id": "gebco-wms",
+      "gateway_name": "GEBCO / Seabed 2030 WMS",
+      "from_status": "unknown",
+      "to_status": "operational",
+      "at": "2026-12-20T02:14:09Z",
+      "vantage_id": "us-github-actions",
+      "rss": false,
+      "kind": null,
+      "summary": "Responding as expected from US (GitHub Actions)."
+    },
+    {
+      "id": "ncei-multibeam-2026-12-20T02:14:09Z-operational",
+      "gateway_id": "ncei-multibeam",
+      "gateway_name": "NOAA NCEI Multibeam Bathymetry",
+      "from_status": "unknown",
+      "to_status": "operational",
+      "at": "2026-12-20T02:14:09Z",
+      "vantage_id": "us-github-actions",
+      "rss": false,
+      "kind": null,
+      "summary": "Responding as expected from US (GitHub Actions)."
+    },
+    {
+      "id": "chs-nonna-2026-12-20T02:14:09Z-operational",
+      "gateway_id": "chs-nonna",
+      "gateway_name": "CHS NONNA Bathymetry",
+      "from_status": "unknown",
+      "to_status": "operational",
+      "at": "2026-12-20T02:14:09Z",
+      "vantage_id": "us-github-actions",
+      "rss": false,
+      "kind": null,
+      "summary": "Responding as expected from US (GitHub Actions)."
+    },
+    {
+      "id": "emodnet-bathymetry-2026-12-20T02:14:09Z-operational",
+      "gateway_id": "emodnet-bathymetry",
+      "gateway_name": "EMODnet Bathymetry WMS",
+      "from_status": "unknown",
+      "to_status": "operational",
+      "at": "2026-12-20T02:14:09Z",
+      "vantage_id": "us-github-actions",
+      "rss": false,
+      "kind": null,
+      "summary": "Responding as expected from US (GitHub Actions)."
+    },
+    {
+      "id": "ausseabed-bathy-2026-12-20T02:14:09Z-operational",
+      "gateway_id": "ausseabed-bathy",
+      "gateway_name": "AusSeabed / GA Bathymetry",
+      "from_status": "unknown",
+      "to_status": "operational",
+      "at": "2026-12-20T02:14:09Z",
+      "vantage_id": "us-github-actions",
+      "rss": false,
+      "kind": null,
+      "summary": "Responding as expected from US (GitHub Actions)."
     }
   ],
   "freshness": {
-    "checked_at": "2026-12-20T02:03:27Z",
+    "checked_at": "2026-12-20T02:14:09Z",
     "overall": {
       "status": "fresh",
       "fresh": 6,
@@ -1319,7 +1607,7 @@
         "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-2-l2a",
         "description": "Newest CDSE Sentinel-2 Level-2A item, sorted by acquisition datetime.",
         "status": "fresh",
-        "age_hours": 2.3,
+        "age_hours": 2.48,
         "latest_datetime": "2026-12-19T23:45:29Z",
         "published": "2026-12-20T01:24:24Z",
         "updated": "2026-12-20T01:24:24Z",
@@ -1327,8 +1615,8 @@
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 959,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 616,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       },
@@ -1341,16 +1629,16 @@
         "source_url": "https://catalogue.dataspace.copernicus.eu/stac/collections/sentinel-1-grd",
         "description": "Newest CDSE Sentinel-1 GRD item, sorted by acquisition datetime.",
         "status": "fresh",
-        "age_hours": 2.47,
-        "latest_datetime": "2026-12-19T23:35:11Z",
-        "published": "2026-12-20T00:51:28Z",
-        "updated": "2026-12-20T00:51:28Z",
-        "granule_id": "S1D_EW_GRDM_1SSH_20261219T233511_20261219T233540_005980_00B8EE_82C1_COG",
+        "age_hours": 2.56,
+        "latest_datetime": "2026-12-19T23:40:43Z",
+        "published": "2026-12-20T02:11:35Z",
+        "updated": "2026-12-20T02:11:35Z",
+        "granule_id": "S1C_IW_GRDH_1SDV_20261219T234043_20261219T234108_010850_015B98_1732_COG",
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 937,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 586,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest Sentinel-1 GRD granule is within the expected publishing window."
       },
@@ -1363,7 +1651,7 @@
         "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2631841524-LPCLOUD",
         "description": "Newest VJ109GA daily granule. time_start is midnight UTC, so a healthy yesterday granule can be nearly 48 hours old. SNPP VNP09GA stopped updating in this catalog on 2026-11-02, so this stream uses the currently publishing NOAA-20 collection.",
         "status": "fresh",
-        "age_hours": 50.06,
+        "age_hours": 50.24,
         "latest_datetime": "2026-12-18T00:00:00Z",
         "published": null,
         "updated": "2026-12-19T06:35:17Z",
@@ -1371,8 +1659,8 @@
         "fresh_hours": 72,
         "stale_hours": 120,
         "http_status": 200,
-        "latency_ms": 263,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 236,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest VIIRS NOAA-20 Surface Reflectance granule is within the expected publishing window."
       },
@@ -1385,7 +1673,7 @@
         "source_url": "https://search.earthdata.nasa.gov/search/granules?p=C2021957295-LPCLOUD",
         "description": "Newest Harmonized Landsat Sentinel-2 HLSS30 v2.0 granule from LP DAAC.",
         "status": "fresh",
-        "age_hours": 26.07,
+        "age_hours": 26.25,
         "latest_datetime": "2026-12-18T23:59:00Z",
         "published": null,
         "updated": "2026-12-20T01:14:15Z",
@@ -1393,8 +1681,8 @@
         "fresh_hours": 72,
         "stale_hours": 144,
         "http_status": 200,
-        "latency_ms": 161,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 267,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest HLS Sentinel-2 (HLSS30) granule is within the expected publishing window."
       },
@@ -1407,7 +1695,7 @@
         "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
         "description": "Newest Earth Search Sentinel-2 L2A item. This catalog sorts on properties.datetime; sortby=-datetime returns HTTP 400.",
         "status": "fresh",
-        "age_hours": 2.21,
+        "age_hours": 2.39,
         "latest_datetime": "2026-12-19T23:50:48Z",
         "published": "2026-12-20T01:33:29Z",
         "updated": "2026-12-20T01:33:29Z",
@@ -1415,8 +1703,8 @@
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 331,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 220,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       },
@@ -1429,7 +1717,7 @@
         "source_url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
         "description": "Newest Planetary Computer Sentinel-2 L2A item, sorted by datetime.",
         "status": "fresh",
-        "age_hours": 3.99,
+        "age_hours": 4.17,
         "latest_datetime": "2026-12-19T22:04:09Z",
         "published": "2026-12-20T01:45:17Z",
         "updated": null,
@@ -1437,39 +1725,11 @@
         "fresh_hours": 36,
         "stale_hours": 72,
         "http_status": 200,
-        "latency_ms": 501,
-        "checked_at": "2026-12-20T02:03:27Z",
+        "latency_ms": 273,
+        "checked_at": "2026-12-20T02:14:09Z",
         "error": null,
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       }
     ]
-  },
-  "domains": [
-    {
-      "id": "eo",
-      "title": "Earth Observation"
-    },
-    {
-      "id": "bathymetry",
-      "title": "Bathymetry"
-    }
-  ],
-  "overall_by_domain": {
-    "eo": {
-      "status": "operational",
-      "operational": 10,
-      "degraded": 0,
-      "regional": 0,
-      "down": 0,
-      "unknown": 0
-    },
-    "bathymetry": {
-      "status": "unknown",
-      "operational": 0,
-      "degraded": 0,
-      "regional": 0,
-      "down": 0,
-      "unknown": 5
-    }
   }
 }
