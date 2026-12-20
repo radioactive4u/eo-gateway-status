@@ -9,37 +9,39 @@
   "groups": [
     {
       "id": "nasa",
-      "title": "NASA Earthdata / DAACs"
+      "title": "NASA Earthdata / DAACs",
+      "domain": "eo"
     },
     {
       "id": "copernicus",
-      "title": "Copernicus"
+      "title": "Copernicus",
+      "domain": "eo"
     },
     {
       "id": "cloud-stac",
-      "title": "Cloud STAC"
+      "title": "Cloud STAC",
+      "domain": "eo"
     },
     {
       "id": "noaa",
-      "title": "NOAA"
+      "title": "NOAA",
+      "domain": "eo"
+    },
+    {
+      "id": "bathymetry",
+      "title": "Seafloor mapping",
+      "domain": "bathymetry"
     }
   ],
   "overall": {
-    "status": "operational",
+    "status": "unknown",
     "operational": 10,
     "degraded": 0,
     "regional": 0,
     "down": 0,
-    "unknown": 0
+    "unknown": 5
   },
   "vantages": {
-    "us-east": {
-      "id": "us-east",
-      "label": "US East",
-      "region": "us-east",
-      "country": "US",
-      "last_seen": "2026-12-19T23:48:49Z"
-    },
     "us-github-actions": {
       "id": "us-github-actions",
       "label": "US (GitHub Actions)",
@@ -53,51 +55,13 @@
       "id": "earthdata-login",
       "name": "NASA Earthdata Login (EDL)",
       "group": "nasa",
+      "domain": "eo",
       "provider": "NASA Earthdata",
       "url": "https://urs.earthdata.nasa.gov/",
       "description": "Earthdata Login home page. Pipelines that use NASA Earthdata tokens start here.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 618,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 10337,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 896,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 618,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -206,51 +170,13 @@
       "id": "cmr-stac",
       "name": "NASA CMR STAC API",
       "group": "nasa",
+      "domain": "eo",
       "provider": "NASA Earthdata",
       "url": "https://cmr.earthdata.nasa.gov/stac",
       "description": "Common Metadata Repository STAC catalog root.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 90,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 90,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 87,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 90,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -359,51 +285,13 @@
       "id": "asf-search",
       "name": "ASF DAAC Search API",
       "group": "nasa",
+      "domain": "eo",
       "provider": "ASF DAAC",
       "url": "https://api.daac.asf.alaska.edu/health",
       "description": "Health document for the ASF Search API. The bare count URL returns HTTP 400 unless a real search parameter is set, and a collection-wide count is more work than a status probe should cause.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 223,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 182,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 198,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 223,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -512,51 +400,13 @@
       "id": "asf-nisar",
       "name": "ASF NISAR Earthdata Cloud Gateway",
       "group": "nasa",
+      "domain": "eo",
       "provider": "ASF DAAC",
       "url": "https://nisar.asf.earthdatacloud.nasa.gov/s3credentials",
       "description": "Protected S3 credential endpoint. A redirect to Earthdata Login is healthy. HTTP 502, 503, and 504 are gateway outages.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "auth_redirect",
-          "http_status": 302,
-          "latency_ms": 343,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "auth_redirect",
-              "http_status": 302,
-              "latency_ms": 2852,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "auth_redirect",
-              "http_status": 302,
-              "latency_ms": 344,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "auth_redirect",
-              "http_status": 302,
-              "latency_ms": 343,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -665,51 +515,13 @@
       "id": "obdaac-oceancolor",
       "name": "NASA OB.DAAC / OceanColor",
       "group": "nasa",
+      "domain": "eo",
       "provider": "OB.DAAC",
       "url": "https://oceandata.sci.gsfc.nasa.gov/",
       "description": "Ocean Biology DAAC OceanColor portal.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 1529,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 48,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 1446,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 1529,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -818,51 +630,13 @@
       "id": "lpdaac-s3",
       "name": "LP DAAC Earthdata Cloud Gateway",
       "group": "nasa",
+      "domain": "eo",
       "provider": "LP DAAC",
       "url": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
       "description": "LP DAAC Cumulus protected-gateway credential check. A redirect to Earthdata Login is healthy. Verified lighter than the AppEEARS product list.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "auth_redirect",
-          "http_status": 307,
-          "latency_ms": 224,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "auth_redirect",
-              "http_status": 307,
-              "latency_ms": 341,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "auth_redirect",
-              "http_status": 307,
-              "latency_ms": 216,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "auth_redirect",
-              "http_status": 307,
-              "latency_ms": 224,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -971,51 +745,13 @@
       "id": "cdse-stac",
       "name": "Copernicus Data Space Ecosystem STAC",
       "group": "copernicus",
+      "domain": "eo",
       "provider": "Copernicus",
       "url": "https://catalogue.dataspace.copernicus.eu/stac",
       "description": "CDSE asset-level STAC catalog root.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 548,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 486,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 371,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 548,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -1124,51 +860,13 @@
       "id": "planetary-computer",
       "name": "Microsoft Planetary Computer STAC",
       "group": "cloud-stac",
+      "domain": "eo",
       "provider": "Microsoft",
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
       "description": "Planetary Computer STAC API root.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 332,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 334,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 158,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 332,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -1277,51 +975,13 @@
       "id": "earth-search",
       "name": "Element 84 Earth Search STAC",
       "group": "cloud-stac",
+      "domain": "eo",
       "provider": "Element 84",
       "url": "https://earth-search.aws.element84.com/v1",
       "description": "Earth Search STAC API of public datasets on AWS.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 160,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 209,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 174,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 160,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -1430,51 +1090,13 @@
       "id": "noaa-coastwatch",
       "name": "NOAA CoastWatch ERDDAP",
       "group": "noaa",
+      "domain": "eo",
       "provider": "NOAA",
       "url": "https://coastwatch.noaa.gov/erddap/version",
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL.",
       "status": "operational",
       "summary": "Responding as expected from US (GitHub Actions).",
       "vantages": {
-        "us-east": {
-          "label": "US East",
-          "region": "us-east",
-          "country": "US",
-          "status": "operational",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 45,
-          "checked_at": "2026-12-19T23:48:49Z",
-          "consecutive_failures": 0,
-          "healthy": true,
-          "error": null,
-          "uptime_percent": 100.0,
-          "checks_in_window": 3,
-          "stale": true,
-          "recent": [
-            {
-              "checked_at": "2026-12-18T05:12:26Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 53,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:45:42Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 106,
-              "healthy": true
-            },
-            {
-              "checked_at": "2026-12-19T23:48:49Z",
-              "classification": "ok",
-              "http_status": 200,
-              "latency_ms": 45,
-              "healthy": true
-            }
-          ]
-        },
         "us-github-actions": {
           "label": "US (GitHub Actions)",
           "region": "us",
@@ -1578,6 +1200,66 @@
           ]
         }
       }
+    },
+    {
+      "id": "gebco-wms",
+      "name": "GEBCO / Seabed 2030 WMS",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "GEBCO",
+      "url": "https://wms.gebco.net/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+      "description": "GEBCO Web Map Service GetCapabilities. The XML document is larger than the 8 KB gateway body cap, so the probe records HTTP status and a capped prefix only.",
+      "status": "unknown",
+      "summary": "No fresh check from an active vantage.",
+      "vantages": {}
+    },
+    {
+      "id": "ncei-multibeam",
+      "name": "NOAA NCEI Multibeam Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "NOAA NCEI",
+      "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer?f=json",
+      "description": "ArcGIS REST metadata for the NCEI multibeam MapServer. The same host also serves NOS BAG bathymetry; this MapServer document is the smaller JSON check.",
+      "status": "unknown",
+      "summary": "No fresh check from an active vantage.",
+      "vantages": {}
+    },
+    {
+      "id": "chs-nonna",
+      "name": "CHS NONNA Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "Canadian Hydrographic Service",
+      "url": "https://nonna-geoserver.data.chs-shc.ca/geoserver/wms?service=WMS&request=GetCapabilities",
+      "description": "CHS NONNA-10 / NONNA-100 WMS GetCapabilities for Canadian Pacific and Arctic bathymetry. The capabilities document is larger than the 8 KB body cap.",
+      "status": "unknown",
+      "summary": "No fresh check from an active vantage.",
+      "vantages": {}
+    },
+    {
+      "id": "emodnet-bathymetry",
+      "name": "EMODnet Bathymetry WMS",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "EMODnet",
+      "url": "https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities",
+      "description": "EMODnet Bathymetry WMS GetCapabilities. The versioned 1.3.0 request was slower in live checks, so the probe uses the unversioned capabilities URL.",
+      "status": "unknown",
+      "summary": "No fresh check from an active vantage.",
+      "vantages": {}
+    },
+    {
+      "id": "ausseabed-bathy",
+      "name": "AusSeabed / GA Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "Geoscience Australia",
+      "url": "https://services.ga.gov.au/gis/rest/services/Bathymetry_Topography/MapServer?f=json",
+      "description": "ArcGIS REST metadata for the Geoscience Australia Australian Bathymetry and Topography MapServer used by AusSeabed. The AusSeabed GeoServer GetCapabilities document is slower and larger.",
+      "status": "unknown",
+      "summary": "No fresh check from an active vantage.",
+      "vantages": {}
     }
   ],
   "transitions": [
@@ -1761,5 +1443,33 @@
         "summary": "Newest Sentinel-2 L2A granule is within the expected publishing window."
       }
     ]
+  },
+  "domains": [
+    {
+      "id": "eo",
+      "title": "Earth Observation"
+    },
+    {
+      "id": "bathymetry",
+      "title": "Bathymetry"
+    }
+  ],
+  "overall_by_domain": {
+    "eo": {
+      "status": "operational",
+      "operational": 10,
+      "degraded": 0,
+      "regional": 0,
+      "down": 0,
+      "unknown": 0
+    },
+    "bathymetry": {
+      "status": "unknown",
+      "operational": 0,
+      "degraded": 0,
+      "regional": 0,
+      "down": 0,
+      "unknown": 5
+    }
   }
 }

@@ -183,6 +183,61 @@ h1 {
 
 .channels a:hover { border-color: var(--teal); }
 
+.domain-tabs {
+  padding: 0.9rem 0 0;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  background: color-mix(in srgb, var(--teal) 10%, var(--surface));
+}
+
+.tab-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--unknown-fg);
+}
+
+.tab-dot.operational { background: var(--ok-fg); }
+.tab-dot.degraded { background: var(--deg-fg); }
+.tab-dot.regional { background: var(--reg-fg); }
+.tab-dot.down { background: var(--down-fg); }
+.tab-dot.unknown { background: var(--unknown-fg); }
+
+.tab-count {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--unknown-bg);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .banner {
   border-block: 1px solid var(--unknown-line);
   background: var(--unknown-bg);
@@ -346,6 +401,9 @@ main { padding: 1.4rem 0 3rem; }
 .badge.unknown { color: var(--unknown-fg); background: var(--unknown-bg); }
 
 #freshness { margin: 0 0 1.6rem; }
+
+#freshness[hidden],
+#gateways[hidden] { display: none; }
 
 .freshness-table {
   width: 100%;

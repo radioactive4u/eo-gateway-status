@@ -1,6 +1,6 @@
 # EO Gateway Status
 
-Independent, read-only status signal for open Earth Observation data gateways. It is a community utility for people running automated, cloud-native GIS pipelines. It is not an official status page, and it is not a critique of any provider.
+Independent, read-only status signal for open Earth Observation data gateways and public bathymetry services. It is a community utility for people running automated, cloud-native GIS pipelines. It is not an official status page, and it is not a critique of any provider.
 
 Official channels are authoritative:
 
@@ -26,6 +26,18 @@ After GitHub Pages is enabled, the site is published at <https://radioactive4u.g
 | Microsoft Planetary Computer STAC | `https://planetarycomputer.microsoft.com/api/stac/v1` | HTTP 200 JSON |
 | Element 84 Earth Search STAC | `https://earth-search.aws.element84.com/v1` | HTTP 200 JSON |
 | NOAA CoastWatch ERDDAP | `https://coastwatch.noaa.gov/erddap/version` | HTTP 200 |
+
+The status page splits these checks across two tabs. **Earth Observation** is the default and keeps the ten gateways above plus Data Freshness. **Bathymetry** lists five public seafloor-mapping services. Each tab carries a status dot and count so a Bathymetry outage is visible from the default tab. `#bathymetry` opens that tab directly.
+
+| Gateway | Probe | Healthy result |
+| --- | --- | --- |
+| GEBCO / Seabed 2030 WMS | `https://wms.gebco.net/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0` | HTTP 200 |
+| NOAA NCEI Multibeam Bathymetry | `https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer?f=json` | HTTP 200 JSON |
+| CHS NONNA Bathymetry | `https://nonna-geoserver.data.chs-shc.ca/geoserver/wms?service=WMS&request=GetCapabilities` | HTTP 200 |
+| EMODnet Bathymetry WMS | `https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities` | HTTP 200 |
+| AusSeabed / GA Bathymetry | `https://services.ga.gov.au/gis/rest/services/Bathymetry_Topography/MapServer?f=json` | HTTP 200 JSON |
+
+WMS GetCapabilities documents are larger than the 8 KB gateway body cap. Those probes still record HTTP status and a capped prefix; they do not download tiles or full grids. The EMODnet WMTS capabilities URL returned HTTP 403 in live checks, so the probe uses the WMS metadata endpoint. The AusSeabed GeoServer GetCapabilities document was slower and larger than the Geoscience Australia Bathymetry MapServer JSON, so the probe uses that REST metadata URL.
 
 Two URLs differ from the obvious first guess, on purpose:
 
@@ -105,6 +117,8 @@ With one vantage, the gateway keeps that vantage's state. With two or more fresh
 - more than one failing, but not all down → **degraded**
 
 A vantage with no check inside four probe intervals (60 minutes at the default cadence) is stale. Stale vantages are left out of the rollup. The page keeps showing them when they are the only sample, and tucks them into an inactive note once a fresher vantage is reporting.
+
+Each gateway in `data/status.json` carries a `domain` field, `"eo"` or `"bathymetry"`. Existing gateway fields stay in place. `overall` still summarizes every gateway. `overall_by_domain` is the same rollup split by tab. A missing `domain` is treated as Earth Observation.
 
 `data/status.json` is the current snapshot, including a 48-check sparkline and a 7-day-style uptime figure per vantage. Uptime uses the retained window, up to 672 checks (about seven days at a 15-minute cadence). Fewer checks are labeled as a sample count rather than as seven days.
 
@@ -196,7 +210,7 @@ The default `--vantage` is `us-github-actions` with the label `US (GitHub Action
 ## Layout
 
 ```
-config/gateways.json          Probe targets, freshness streams, and cadence
+config/gateways.json          Probe targets, domains, freshness streams, and cadence
 scripts/probe.py              One vantage, one pass
 scripts/merge_vantage.py      Fold an external snapshot into the shared files
 scripts/status_logic.py       Failure classes, streaks, rollup, RSS

@@ -42,6 +42,11 @@ FAILURE_CLASSIFICATIONS = frozenset(
 KNOWN_CLASSIFICATIONS = HEALTHY_CLASSIFICATIONS | FAILURE_CLASSIFICATIONS
 REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 OVERALL_STATES = ("operational", "degraded", "regional", "down", "unknown")
+DEFAULT_DOMAIN = "eo"
+DEFAULT_DOMAINS = (
+    {"id": "eo", "title": "Earth Observation"},
+    {"id": "bathymetry", "title": "Bathymetry"},
+)
 
 _VANTAGE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 _PRIVATE_IP = re.compile(
@@ -124,6 +129,41 @@ def rollup_vantage_statuses(statuses: list[str]) -> str:
     if all(status == "down" for status in statuses):
         return "down"
     return "degraded"
+
+
+def gateway_domain(gateway: dict | None) -> str:
+    """Return the tab/domain id. Missing values stay on Earth Observation."""
+    if not isinstance(gateway, dict):
+        return DEFAULT_DOMAIN
+    domain = str(gateway.get("domain") or DEFAULT_DOMAIN).strip().lower()
+    return domain or DEFAULT_DOMAIN
+
+
+def gateways_for_domain(gateways: list[dict], domain: str) -> list[dict]:
+    wanted = str(domain or DEFAULT_DOMAIN).strip().lower() or DEFAULT_DOMAIN
+    return [gateway for gateway in gateways if gateway_domain(gateway) == wanted]
+
+
+def configured_domains(config: dict) -> list[dict]:
+    domains = []
+    for item in config.get("domains") or []:
+        if isinstance(item, dict) and item.get("id"):
+            domains.append(
+                {
+                    "id": str(item["id"]).strip().lower(),
+                    "title": item.get("title") or item["id"],
+                }
+            )
+    return domains or [dict(item) for item in DEFAULT_DOMAINS]
+
+
+def domain_summaries(gateways: list[dict], domains: list[dict] | None = None) -> dict:
+    known = [item["id"] for item in (domains or []) if item.get("id")]
+    buckets: dict[str, list[str]] = {domain_id: [] for domain_id in known}
+    for gateway in gateways:
+        domain = gateway_domain(gateway)
+        buckets.setdefault(domain, []).append(gateway.get("status") or "unknown")
+    return {domain: ecosystem_summary(statuses) for domain, statuses in buckets.items()}
 
 
 def ecosystem_summary(statuses: list[str]) -> dict:
@@ -516,6 +556,7 @@ def apply_snapshot(
                 "id": gateway_id,
                 "name": gateway["name"],
                 "group": gateway["group"],
+                "domain": gateway_domain(gateway),
                 "provider": gateway["provider"],
                 "url": gateway["url"],
                 "description": gateway.get("description") or "",
@@ -554,6 +595,7 @@ def apply_snapshot(
 
     history["schema_version"] = SCHEMA_VERSION
     history["retention_per_vantage"] = limit
+    domains = configured_domains(config)
     new_status = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": format_utc(now),
@@ -562,8 +604,10 @@ def apply_snapshot(
         "history_limit_per_vantage": limit,
         "page_url": config.get("page_url"),
         "feed_url": config.get("feed_url"),
+        "domains": domains,
         "groups": list(config.get("groups") or []),
         "overall": ecosystem_summary([gateway["status"] for gateway in new_gateways]),
+        "overall_by_domain": domain_summaries(new_gateways, domains),
         "vantages": registry,
         "gateways": new_gateways,
         "transitions": transitions,

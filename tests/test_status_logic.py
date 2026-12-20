@@ -238,9 +238,9 @@ class ClassificationTests(unittest.TestCase):
             "eo-gateway-status/1.0 (+https://github.com/radioactive4u/eo-gateway-status)",
         )
         self.assertEqual(live["timeout_seconds"], 15)
-        self.assertGreaterEqual(len(live["gateways"]), 10)
+        self.assertGreaterEqual(len(live["gateways"]), 15)
         groups = {item["id"] for item in live["groups"]}
-        self.assertEqual(groups, {"nasa", "copernicus", "cloud-stac", "noaa"})
+        self.assertEqual(groups, {"nasa", "copernicus", "cloud-stac", "noaa", "bathymetry"})
         by_id = {gateway["id"]: gateway for gateway in live["gateways"]}
         cases = [
             ("earthdata-login", 200, "text/html", b"<!DOCTYPE html>", None, "ok"),
@@ -267,6 +267,46 @@ class ClassificationTests(unittest.TestCase):
             ("planetary-computer", 200, "application/json", b'{"conformsTo":[]}', None, "ok"),
             ("earth-search", 200, "application/json", b'{"stac_version":"1.0.0"}', None, "ok"),
             ("noaa-coastwatch", 200, "text/plain;charset=UTF-8", b"ERDDAP_version=2.31", None, "ok"),
+            (
+                "gebco-wms",
+                200,
+                "text/xml; charset=UTF-8",
+                b"<?xml version='1.0'?><WMS_Capabilities>",
+                None,
+                "ok",
+            ),
+            (
+                "ncei-multibeam",
+                200,
+                "application/json;charset=UTF-8",
+                b'{"currentVersion":11.5,"mapName":"Layers"}',
+                None,
+                "ok",
+            ),
+            (
+                "chs-nonna",
+                200,
+                "text/xml",
+                b'<?xml version="1.0"?><WMS_Capabilities version="1.3.0">',
+                None,
+                "ok",
+            ),
+            (
+                "emodnet-bathymetry",
+                200,
+                "text/xml;charset=utf-8",
+                b'<?xml version="1.0"?><WMS_Capabilities>',
+                None,
+                "ok",
+            ),
+            (
+                "ausseabed-bathy",
+                200,
+                "application/json;charset=UTF-8",
+                b'{"currentVersion":11.1,"mapName":"Australian Bathymetry and Topography"}',
+                None,
+                "ok",
+            ),
         ]
         self.assertEqual([gateway["id"] for gateway in live["gateways"]], [case[0] for case in cases])
         for gateway_id, http_status, content_type, body, location, expected in cases:
