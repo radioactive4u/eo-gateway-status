@@ -34,12 +34,26 @@ const FRESHNESS_LABEL = {
 };
 
 const banner = document.querySelector("#banner");
+const bannerKicker = document.querySelector("#banner-kicker");
 const bannerTitle = document.querySelector("#banner-title");
 const bannerDetail = document.querySelector("#banner-detail");
 const bannerMeta = document.querySelector("#banner-meta");
 const groupsRoot = document.querySelector("#gateway-groups");
 const freshnessRoot = document.querySelector("#freshness-table");
+const freshnessSection = document.querySelector("#freshness");
+const gatewaysTitle = document.querySelector("#gateways-title");
 const incidentList = document.querySelector("#incident-list");
+const domainPanel = document.querySelector("#domain-panel");
+const skipLink = document.querySelector(".skip");
+
+const TAB_IDS = ["eo", "bathymetry"];
+const TAB_LABEL = {
+  eo: "Earth Observation",
+  bathymetry: "Bathymetry",
+};
+
+let currentStatus = null;
+let activeTab = "eo";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -120,10 +134,79 @@ function countLine(overall) {
     .join(" · ");
 }
 
+function gatewayDomain(gateway) {
+  const domain = String((gateway && gateway.domain) || "eo").trim().toLowerCase();
+  return domain || "eo";
+}
+
+function tabFromHash(hash) {
+  const value = String(hash || "").replace(/^#/, "").trim().toLowerCase();
+  return TAB_IDS.includes(value) ? value : "eo";
+}
+
+function gatewaysForTab(status, tab) {
+  return (status.gateways || []).filter((gateway) => gatewayDomain(gateway) === tab);
+}
+
+function summarizeStatuses(statuses) {
+  const counts = { operational: 0, degraded: 0, regional: 0, down: 0, unknown: 0 };
+  statuses.forEach((status) => {
+    counts[counts[status] == null ? "unknown" : status] += 1;
+  });
+  let headline = "operational";
+  if (counts.down) headline = "down";
+  else if (counts.regional) headline = "regional";
+  else if (counts.degraded) headline = "degraded";
+  else if (counts.unknown) headline = "unknown";
+  else if (!statuses.length) headline = "unknown";
+  return { status: headline, ...counts };
+}
+
+function domainSummary(status, tab) {
+  const published = (status.overall_by_domain || {})[tab];
+  if (published && published.status) return published;
+  return summarizeStatuses(gatewaysForTab(status, tab).map((gateway) => gateway.status || "unknown"));
+}
+
+function tabCountLabel(summary) {
+  const total = ["operational", "degraded", "regional", "down", "unknown"]
+    .reduce((sum, key) => sum + (summary[key] || 0), 0);
+  if (!total) return "–";
+  if (summary.down) return `${summary.down} down`;
+  if (summary.regional) return `${summary.regional} regional`;
+  if (summary.degraded) return `${summary.degraded} degraded`;
+  if (summary.unknown) return `${summary.unknown} unknown`;
+  return `${summary.operational || 0}/${total}`;
+}
+
+function renderTabs(status) {
+  TAB_IDS.forEach((tab) => {
+    const summary = domainSummary(status, tab);
+    const selected = tab === activeTab;
+    const link = document.querySelector(`#tab-${tab}`);
+    const dot = document.querySelector(`[data-tab-dot="${tab}"]`);
+    const count = document.querySelector(`[data-tab-count="${tab}"]`);
+    if (link) link.setAttribute("aria-selected", selected ? "true" : "false");
+    if (dot) dot.className = `tab-dot ${summary.status || "unknown"}`;
+    if (count) count.textContent = tabCountLabel(summary);
+    if (link) {
+      const issues = (summary.down || 0) + (summary.degraded || 0) + (summary.regional || 0);
+      link.setAttribute(
+        "aria-label",
+        issues
+          ? `${TAB_LABEL[tab]}, ${STATUS_LABEL[summary.status] || summary.status}, ${tabCountLabel(summary)}`
+          : `${TAB_LABEL[tab]}, ${STATUS_LABEL[summary.status] || summary.status}`,
+      );
+    }
+  });
+  if (domainPanel) domainPanel.setAttribute("aria-labelledby", `tab-${activeTab}`);
+}
+
 function renderBanner(status) {
-  const overall = status.overall || { status: "unknown" };
+  const overall = domainSummary(status, activeTab);
   const headline = overall.status || "unknown";
   banner.className = `banner banner-${headline}`;
+  if (bannerKicker) bannerKicker.textContent = TAB_LABEL[activeTab] || "Ecosystem";
   bannerTitle.textContent = HEADLINE[headline] || HEADLINE.unknown;
   const counts = countLine(overall);
   const labels = Object.values(status.vantages || {})
@@ -233,6 +316,9 @@ function renderCard(gateway, limit, staleAfterMinutes) {
 
 function renderFreshness(status) {
   freshnessRoot.replaceChildren();
+  if (freshnessSection) freshnessSection.hidden = activeTab !== "eo";
+  if (skipLink) skipLink.href = activeTab === "eo" ? "#freshness" : "#gateways";
+  if (activeTab !== "eo") return;
   const freshness = status.freshness || {};
   const streams = freshness.streams || [];
   if (!streams.length) {
@@ -294,11 +380,14 @@ function renderFreshness(status) {
 
 function renderGateways(status) {
   groupsRoot.replaceChildren();
+  if (gatewaysTitle) {
+    gatewaysTitle.textContent = activeTab === "bathymetry" ? "Bathymetry gateways" : "Gateways";
+  }
   const staleAfter = status.stale_after_minutes || 60;
   const limit = status.history_limit_per_vantage || 672;
   const grouped = new Map((status.groups || []).map((group) => [group.id, { ...group, gateways: [] }]));
   const extras = [];
-  (status.gateways || []).forEach((gateway) => {
+  gatewaysForTab(status, activeTab).forEach((gateway) => {
     const bucket = grouped.get(gateway.group);
     if (bucket) bucket.gateways.push(gateway);
     else extras.push(gateway);
@@ -319,9 +408,17 @@ function renderGateways(status) {
   });
 }
 
+function incidentDomain(transition, status) {
+  if (transition.stream_id) return "eo";
+  const gateway = (status.gateways || []).find((item) => item.id === transition.gateway_id);
+  return gatewayDomain(gateway || { domain: transition.domain });
+}
+
 function renderIncidents(status) {
   incidentList.replaceChildren();
-  const transitions = [...(status.transitions || [])].reverse();
+  const transitions = [...(status.transitions || [])]
+    .reverse()
+    .filter((transition) => incidentDomain(transition, status) === activeTab);
   if (!transitions.length) {
     const item = el("li", "incident");
     item.append(
@@ -359,10 +456,21 @@ function renderIncidents(status) {
 }
 
 function render(status) {
+  currentStatus = status;
+  renderTabs(status);
   renderBanner(status);
   renderFreshness(status);
   renderGateways(status);
   renderIncidents(status);
+}
+
+function applyTab(tab, updateHash) {
+  activeTab = TAB_IDS.includes(tab) ? tab : "eo";
+  if (updateHash) {
+    const next = `#${activeTab}`;
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+  if (currentStatus) render(currentStatus);
 }
 
 async function load() {
@@ -383,5 +491,15 @@ async function refresh() {
 }
 
 document.querySelector("#refresh").addEventListener("click", refresh);
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.addEventListener("click", (event) => {
+    event.preventDefault();
+    applyTab(tabFromHash(tab.getAttribute("href")), true);
+  });
+});
+window.addEventListener("hashchange", () => {
+  applyTab(tabFromHash(location.hash), false);
+});
+activeTab = tabFromHash(location.hash);
 refresh();
 setInterval(refresh, 5 * 60 * 1000);

@@ -8,22 +8,41 @@
   "cadence_minutes": 15,
   "page_url": "https://radioactive4u.github.io/eo-gateway-status/",
   "feed_url": "https://radioactive4u.github.io/eo-gateway-status/rss.xml",
+  "domains": [
+    {
+      "id": "eo",
+      "title": "Earth Observation"
+    },
+    {
+      "id": "bathymetry",
+      "title": "Bathymetry"
+    }
+  ],
   "groups": [
     {
       "id": "nasa",
-      "title": "NASA Earthdata / DAACs"
+      "title": "NASA Earthdata / DAACs",
+      "domain": "eo"
     },
     {
       "id": "copernicus",
-      "title": "Copernicus"
+      "title": "Copernicus",
+      "domain": "eo"
     },
     {
       "id": "cloud-stac",
-      "title": "Cloud STAC"
+      "title": "Cloud STAC",
+      "domain": "eo"
     },
     {
       "id": "noaa",
-      "title": "NOAA"
+      "title": "NOAA",
+      "domain": "eo"
+    },
+    {
+      "id": "bathymetry",
+      "title": "Seafloor mapping",
+      "domain": "bathymetry"
     }
   ],
   "gateways": [
@@ -31,6 +50,7 @@
       "id": "earthdata-login",
       "name": "NASA Earthdata Login (EDL)",
       "group": "nasa",
+      "domain": "eo",
       "provider": "NASA Earthdata",
       "url": "https://urs.earthdata.nasa.gov/",
       "expected_statuses": [200],
@@ -41,6 +61,7 @@
       "id": "cmr-stac",
       "name": "NASA CMR STAC API",
       "group": "nasa",
+      "domain": "eo",
       "provider": "NASA Earthdata",
       "url": "https://cmr.earthdata.nasa.gov/stac",
       "expected_statuses": [200],
@@ -51,6 +72,7 @@
       "id": "asf-search",
       "name": "ASF DAAC Search API",
       "group": "nasa",
+      "domain": "eo",
       "provider": "ASF DAAC",
       "url": "https://api.daac.asf.alaska.edu/health",
       "expected_statuses": [200],
@@ -61,6 +83,7 @@
       "id": "asf-nisar",
       "name": "ASF NISAR Earthdata Cloud Gateway",
       "group": "nasa",
+      "domain": "eo",
       "provider": "ASF DAAC",
       "url": "https://nisar.asf.earthdatacloud.nasa.gov/s3credentials",
       "expected_statuses": [200, 302, 307],
@@ -72,6 +95,7 @@
       "id": "obdaac-oceancolor",
       "name": "NASA OB.DAAC / OceanColor",
       "group": "nasa",
+      "domain": "eo",
       "provider": "OB.DAAC",
       "url": "https://oceandata.sci.gsfc.nasa.gov/",
       "expected_statuses": [200],
@@ -82,6 +106,7 @@
       "id": "lpdaac-s3",
       "name": "LP DAAC Earthdata Cloud Gateway",
       "group": "nasa",
+      "domain": "eo",
       "provider": "LP DAAC",
       "url": "https://data.lpdaac.earthdatacloud.nasa.gov/s3credentials",
       "expected_statuses": [200, 302, 307],
@@ -93,6 +118,7 @@
       "id": "cdse-stac",
       "name": "Copernicus Data Space Ecosystem STAC",
       "group": "copernicus",
+      "domain": "eo",
       "provider": "Copernicus",
       "url": "https://catalogue.dataspace.copernicus.eu/stac",
       "expected_statuses": [200],
@@ -103,6 +129,7 @@
       "id": "planetary-computer",
       "name": "Microsoft Planetary Computer STAC",
       "group": "cloud-stac",
+      "domain": "eo",
       "provider": "Microsoft",
       "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
       "expected_statuses": [200],
@@ -113,6 +140,7 @@
       "id": "earth-search",
       "name": "Element 84 Earth Search STAC",
       "group": "cloud-stac",
+      "domain": "eo",
       "provider": "Element 84",
       "url": "https://earth-search.aws.element84.com/v1",
       "expected_statuses": [200],
@@ -123,11 +151,67 @@
       "id": "noaa-coastwatch",
       "name": "NOAA CoastWatch ERDDAP",
       "group": "noaa",
+      "domain": "eo",
       "provider": "NOAA",
       "url": "https://coastwatch.noaa.gov/erddap/version",
       "expected_statuses": [200],
       "expect_json": false,
       "description": "CoastWatch ERDDAP version string. The dataset index redirects to a large page, so this probe uses the lightweight version URL."
+    },
+    {
+      "id": "gebco-wms",
+      "name": "GEBCO / Seabed 2030 WMS",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "GEBCO",
+      "url": "https://wms.gebco.net/mapserv?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "GEBCO Web Map Service GetCapabilities. The XML document is larger than the 8 KB gateway body cap, so the probe records HTTP status and a capped prefix only."
+    },
+    {
+      "id": "ncei-multibeam",
+      "name": "NOAA NCEI Multibeam Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "NOAA NCEI",
+      "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer?f=json",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "ArcGIS REST metadata for the NCEI multibeam MapServer. The same host also serves NOS BAG bathymetry; this MapServer document is the smaller JSON check."
+    },
+    {
+      "id": "chs-nonna",
+      "name": "CHS NONNA Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "Canadian Hydrographic Service",
+      "url": "https://nonna-geoserver.data.chs-shc.ca/geoserver/wms?service=WMS&request=GetCapabilities",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "CHS NONNA-10 / NONNA-100 WMS GetCapabilities for Canadian Pacific and Arctic bathymetry. The capabilities document is larger than the 8 KB body cap."
+    },
+    {
+      "id": "emodnet-bathymetry",
+      "name": "EMODnet Bathymetry WMS",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "EMODnet",
+      "url": "https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetCapabilities",
+      "expected_statuses": [200],
+      "expect_json": false,
+      "description": "EMODnet Bathymetry WMS GetCapabilities. The versioned 1.3.0 request was slower in live checks, so the probe uses the unversioned capabilities URL."
+    },
+    {
+      "id": "ausseabed-bathy",
+      "name": "AusSeabed / GA Bathymetry",
+      "group": "bathymetry",
+      "domain": "bathymetry",
+      "provider": "Geoscience Australia",
+      "url": "https://services.ga.gov.au/gis/rest/services/Bathymetry_Topography/MapServer?f=json",
+      "expected_statuses": [200],
+      "expect_json": true,
+      "description": "ArcGIS REST metadata for the Geoscience Australia Australian Bathymetry and Topography MapServer used by AusSeabed. The AusSeabed GeoServer GetCapabilities document is slower and larger."
     }
   ],
   "freshness": [

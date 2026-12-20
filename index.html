@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EO Gateway Status</title>
-  <meta name="description" content="Independent, read-only status signal for open Earth Observation data gateways used by automated cloud-native GIS pipelines.">
+  <meta name="description" content="Independent, read-only status signal for open Earth Observation data gateways and public bathymetry services used by automated cloud-native GIS pipelines.">
   <meta name="theme-color" content="#0f5f5c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -17,15 +17,15 @@
       <div class="brand">
         <img src="assets/favicon.svg" width="36" height="36" alt="">
         <div>
-          <p class="eyebrow">Community utility for EO pipelines</p>
+          <p class="eyebrow">Community utility for EO and bathymetry pipelines</p>
           <h1>EO Gateway Status</h1>
         </div>
       </div>
       <p class="lede">
-        Independent, read-only checks of open Earth-observation data gateways.
-        Built for people running automated, cloud-native GIS pipelines who want a shared signal
-        when a gateway is slow, sending people to sign in, confirmed unreachable, or still
-        answering HTTP 200 while the newest granule has gone stale.
+        Independent, read-only checks of open Earth-observation data gateways and public
+        seafloor-mapping services. Built for people running automated, cloud-native GIS pipelines
+        who want a shared signal when a gateway is slow, sending people to sign in, confirmed
+        unreachable, or still answering HTTP 200 while the newest granule has gone stale.
         Official status pages and support channels below remain the authoritative source.
       </p>
       <a class="source-link" href="https://github.com/radioactive4u/eo-gateway-status">View source</a>
@@ -62,8 +62,25 @@
     </div>
   </section>
 
-  <main>
+  <nav class="domain-tabs" aria-label="Status domains">
     <div class="wrap">
+      <div class="tablist" role="tablist" aria-label="Gateway domains">
+        <a class="tab" role="tab" id="tab-eo" href="#eo" aria-controls="domain-panel" aria-selected="true">
+          <span class="tab-dot unknown" data-tab-dot="eo" aria-hidden="true"></span>
+          Earth Observation
+          <span class="tab-count" data-tab-count="eo">–</span>
+        </a>
+        <a class="tab" role="tab" id="tab-bathymetry" href="#bathymetry" aria-controls="domain-panel" aria-selected="false">
+          <span class="tab-dot unknown" data-tab-dot="bathymetry" aria-hidden="true"></span>
+          Bathymetry
+          <span class="tab-count" data-tab-count="bathymetry">–</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap" id="domain-panel" role="tabpanel" aria-labelledby="tab-eo">
       <details class="reader">
         <summary>How to read a status</summary>
         <ul>
@@ -89,7 +106,7 @@
       <section id="gateways" aria-labelledby="gateways-title">
         <div class="section-head">
           <h2 id="gateways-title">Gateways</h2>
-          <p id="gateway-note">Each card shows the vantage that made the check, the HTTP result, and a short recent timeline.</p>
+          <p id="gateway-note">Each card shows the vantage that made the check, the HTTP result, uptime, latency, and a short recent timeline.</p>
         </div>
         <div id="gateway-groups"></div>
       </section>
@@ -109,7 +126,7 @@
       <section id="maintainers" class="maintainers" aria-labelledby="maintainers-title">
         <h2 id="maintainers-title">For gateway maintainers</h2>
         <p>
-          This is a shared signal for people automating Earth-observation workflows.
+          This is a shared signal for people automating Earth-observation and bathymetry workflows.
           It is not an official status page, and it is not a judgment of any provider.
           Probes are deliberately small so they can run in public every fifteen minutes without becoming a burden.
         </p>
