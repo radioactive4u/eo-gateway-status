@@ -3145,6 +3145,13 @@
           "http_status": 200,
           "latency_ms": 78,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 55,
+          "healthy": true
         }
       ]
     },
@@ -6291,6 +6298,13 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 248,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 175,
           "healthy": true
         }
       ]
@@ -9439,6 +9453,13 @@
           "http_status": 200,
           "latency_ms": 344,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 383,
+          "healthy": true
         }
       ]
     },
@@ -12585,6 +12606,13 @@
           "classification": "auth_redirect",
           "http_status": 302,
           "latency_ms": 498,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "auth_redirect",
+          "http_status": 302,
+          "latency_ms": 303,
           "healthy": true
         }
       ]
@@ -15733,6 +15761,13 @@
           "http_status": 200,
           "latency_ms": 46,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 34,
+          "healthy": true
         }
       ]
     },
@@ -18879,6 +18914,13 @@
           "classification": "auth_redirect",
           "http_status": 307,
           "latency_ms": 307,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "auth_redirect",
+          "http_status": 307,
+          "latency_ms": 386,
           "healthy": true
         }
       ]
@@ -22027,6 +22069,13 @@
           "http_status": 200,
           "latency_ms": 782,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 788,
+          "healthy": true
         }
       ]
     },
@@ -25173,6 +25222,13 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 134,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 279,
           "healthy": true
         }
       ]
@@ -28321,6 +28377,13 @@
           "http_status": 200,
           "latency_ms": 299,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 417,
+          "healthy": true
         }
       ]
     },
@@ -31468,6 +31531,13 @@
           "http_status": null,
           "latency_ms": 15163,
           "healthy": false
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "timeout",
+          "http_status": null,
+          "latency_ms": 15157,
+          "healthy": false
         }
       ]
     },
@@ -34530,6 +34600,13 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 570,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 543,
           "healthy": true
         }
       ]
@@ -37594,6 +37671,13 @@
           "http_status": 200,
           "latency_ms": 385,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 358,
+          "healthy": true
         }
       ]
     },
@@ -40656,6 +40740,13 @@
           "classification": "gateway_error",
           "http_status": 503,
           "latency_ms": 232,
+          "healthy": false
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "gateway_error",
+          "http_status": 503,
+          "latency_ms": 147,
           "healthy": false
         }
       ]
@@ -43720,6 +43811,13 @@
           "http_status": 200,
           "latency_ms": 764,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 709,
+          "healthy": true
         }
       ]
     },
@@ -46782,6 +46880,13 @@
           "classification": "ok",
           "http_status": 200,
           "latency_ms": 1197,
+          "healthy": true
+        },
+        {
+          "checked_at": "2026-12-24T16:47:04Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1118,
           "healthy": true
         }
       ]
@@ -49925,6 +50030,13 @@
         "age_hours": 1.76,
         "latest_datetime": "2026-12-24T14:46:21Z",
         "granule_id": "S2C_MSIL2A_20261224T144621_N0513_R039_T23VLE_20261224T155407"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 2.01,
+        "latest_datetime": "2026-12-24T14:46:21Z",
+        "granule_id": "S2C_MSIL2A_20261224T144621_N0513_R039_T23VLE_20261224T155407"
       }
     ],
     "cdse-s1-grd": [
@@ -53061,6 +53173,13 @@
         "checked_at": "2026-12-24T16:32:03Z",
         "status": "fresh",
         "age_hours": 1.22,
+        "latest_datetime": "2026-12-24T15:18:49Z",
+        "granule_id": "S1C_IW_GRDH_1SDV_20261224T151849_20261224T151905_010918_015DF1_86A0_COG"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 1.47,
         "latest_datetime": "2026-12-24T15:18:49Z",
         "granule_id": "S1C_IW_GRDH_1SDV_20261224T151849_20261224T151905_010918_015DF1_86A0_COG"
       }
@@ -56201,6 +56320,13 @@
         "age_hours": 40.53,
         "latest_datetime": "2026-12-23T00:00:00Z",
         "granule_id": "VJ109GA.A2026357.h03v08.002.2026358065430"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 40.78,
+        "latest_datetime": "2026-12-23T00:00:00Z",
+        "granule_id": "VJ109GA.A2026357.h03v08.002.2026358065430"
       }
     ],
     "cmr-hls-hlss30": [
@@ -59337,6 +59463,13 @@
         "checked_at": "2026-12-24T16:32:03Z",
         "status": "fresh",
         "age_hours": 40.83,
+        "latest_datetime": "2026-12-22T23:42:02Z",
+        "granule_id": "HLS.S30.T57KVU.2026356T233819.v2.0"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 41.08,
         "latest_datetime": "2026-12-22T23:42:02Z",
         "granule_id": "HLS.S30.T57KVU.2026356T233819.v2.0"
       }
@@ -62477,6 +62610,13 @@
         "age_hours": 1.76,
         "latest_datetime": "2026-12-24T14:46:35Z",
         "granule_id": "S2C_22VCK_20261224_0_L2A"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 2.01,
+        "latest_datetime": "2026-12-24T14:46:38Z",
+        "granule_id": "S2C_22VDJ_20261224_0_L2A"
       }
     ],
     "pc-s2-l2a": [
@@ -65613,6 +65753,13 @@
         "checked_at": "2026-12-24T16:32:03Z",
         "status": "fresh",
         "age_hours": 7.65,
+        "latest_datetime": "2026-12-24T08:53:09Z",
+        "granule_id": "S2B_MSIL2A_20261224T085309_R107_T38VLM_20261224T105837"
+      },
+      {
+        "checked_at": "2026-12-24T16:47:04Z",
+        "status": "fresh",
+        "age_hours": 7.9,
         "latest_datetime": "2026-12-24T08:53:09Z",
         "granule_id": "S2B_MSIL2A_20261224T085309_R107_T38VLM_20261224T105837"
       }
