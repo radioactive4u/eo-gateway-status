@@ -5,10 +5,17 @@
 <link>https://radioactive4u.github.io/eo-gateway-status/</link>
 <description>Incident feed for open Earth Observation data gateways. An entry is published when a gateway becomes down, when a confirmed outage returns to operational, when a data stream becomes stale, or when a stale stream recovers. Single-check blips and regional splits are omitted.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 25 Dec 2026 11:47:16 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 12:03:45 +0000</lastBuildDate>
 <atom:link href="https://radioactive4u.github.io/eo-gateway-status/rss.xml" rel="self" type="application/rss+xml"/>
 <generator>eo-gateway-status/1.0</generator>
 <ttl>15</ttl>
+<item>
+<title>Confirmed outage: NOAA CoastWatch ERDDAP</title>
+<link>https://radioactive4u.github.io/eo-gateway-status/</link>
+<guid isPermaLink="false">https://radioactive4u.github.io/eo-gateway-status/#noaa-coastwatch-2026-12-25T12:03:20Z-down</guid>
+<pubDate>Fri, 25 Dec 2026 12:03:20 +0000</pubDate>
+<description>NOAA CoastWatch ERDDAP changed from degraded to down. Two or more failed checks in a row.</description>
+</item>
 <item>
 <title>Recovered: NOAA CoastWatch ERDDAP</title>
 <link>https://radioactive4u.github.io/eo-gateway-status/</link>
@@ -204,13 +211,6 @@
 <guid isPermaLink="false">https://radioactive4u.github.io/eo-gateway-status/#noaa-coastwatch-2026-12-24T01:46:24Z-down</guid>
 <pubDate>Thu, 24 Dec 2026 01:46:24 +0000</pubDate>
 <description>NOAA CoastWatch ERDDAP changed from degraded to down. Two or more failed checks in a row.</description>
-</item>
-<item>
-<title>Recovered: NOAA CoastWatch ERDDAP</title>
-<link>https://radioactive4u.github.io/eo-gateway-status/</link>
-<guid isPermaLink="false">https://radioactive4u.github.io/eo-gateway-status/#noaa-coastwatch-2026-12-23T23:02:31Z-operational</guid>
-<pubDate>Wed, 23 Dec 2026 23:02:31 +0000</pubDate>
-<description>NOAA CoastWatch ERDDAP changed from down to operational. Responding as expected from US (GitHub Actions).</description>
 </item>
 </channel>
 </rss>
