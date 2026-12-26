@@ -5,7 +5,7 @@
 <link>https://radioactive4u.github.io/eo-gateway-status/</link>
 <description>Incident feed for open Earth Observation data gateways. An entry is published when a gateway becomes down, when a confirmed outage returns to operational, when a data stream becomes stale, or when a stale stream recovers. Single-check blips and regional splits are omitted.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 26 Dec 2026 06:37:37 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 06:47:45 +0000</lastBuildDate>
 <atom:link href="https://radioactive4u.github.io/eo-gateway-status/rss.xml" rel="self" type="application/rss+xml"/>
 <generator>eo-gateway-status/1.0</generator>
 <ttl>15</ttl>
@@ -204,13 +204,6 @@
 <guid isPermaLink="false">https://radioactive4u.github.io/eo-gateway-status/#noaa-coastwatch-2026-12-24T05:46:52Z-down</guid>
 <pubDate>Thu, 24 Dec 2026 05:46:52 +0000</pubDate>
 <description>NOAA CoastWatch ERDDAP changed from degraded to down. Two or more failed checks in a row.</description>
-</item>
-<item>
-<title>Recovered: NOAA CoastWatch ERDDAP</title>
-<link>https://radioactive4u.github.io/eo-gateway-status/</link>
-<guid isPermaLink="false">https://radioactive4u.github.io/eo-gateway-status/#noaa-coastwatch-2026-12-24T05:02:56Z-operational</guid>
-<pubDate>Thu, 24 Dec 2026 05:02:56 +0000</pubDate>
-<description>NOAA CoastWatch ERDDAP changed from down to operational. Responding as expected from US (GitHub Actions).</description>
 </item>
 </channel>
 </rss>
