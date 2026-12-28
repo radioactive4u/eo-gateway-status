@@ -4,13 +4,6 @@
     "earthdata-login": {
       "us-github-actions": [
         {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 83,
-          "healthy": true
-        },
-        {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
           "http_status": 200,
@@ -4706,18 +4699,18 @@
           "http_status": 200,
           "latency_ms": 299,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 300,
+          "healthy": true
         }
       ]
     },
     "cmr-stac": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 150,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -9414,18 +9407,18 @@
           "http_status": 200,
           "latency_ms": 191,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 191,
+          "healthy": true
         }
       ]
     },
     "asf-search": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 278,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -14122,18 +14115,18 @@
           "http_status": 200,
           "latency_ms": 368,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 300,
+          "healthy": true
         }
       ]
     },
     "asf-nisar": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "auth_redirect",
-          "http_status": 302,
-          "latency_ms": 403,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "auth_redirect",
@@ -18830,18 +18823,18 @@
           "http_status": 302,
           "latency_ms": 352,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "auth_redirect",
+          "http_status": 302,
+          "latency_ms": 225,
+          "healthy": true
         }
       ]
     },
     "obdaac-oceancolor": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 39,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -23538,18 +23531,18 @@
           "http_status": 200,
           "latency_ms": 227,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 231,
+          "healthy": true
         }
       ]
     },
     "lpdaac-s3": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "auth_redirect",
-          "http_status": 307,
-          "latency_ms": 272,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "auth_redirect",
@@ -28246,18 +28239,18 @@
           "http_status": 307,
           "latency_ms": 334,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "auth_redirect",
+          "http_status": 307,
+          "latency_ms": 133,
+          "healthy": true
         }
       ]
     },
     "cdse-stac": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 651,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -32954,18 +32947,18 @@
           "http_status": 200,
           "latency_ms": 680,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 947,
+          "healthy": true
         }
       ]
     },
     "planetary-computer": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 284,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -37662,18 +37655,18 @@
           "http_status": 200,
           "latency_ms": 466,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 494,
+          "healthy": true
         }
       ]
     },
     "earth-search": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 440,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -42370,18 +42363,18 @@
           "http_status": 200,
           "latency_ms": 245,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 192,
+          "healthy": true
         }
       ]
     },
     "noaa-coastwatch": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 143,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -47078,18 +47071,18 @@
           "http_status": 200,
           "latency_ms": 269,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 534,
+          "healthy": true
         }
       ]
     },
     "gebco-wms": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 466,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -51786,18 +51779,18 @@
           "http_status": 200,
           "latency_ms": 884,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1088,
+          "healthy": true
         }
       ]
     },
     "ncei-multibeam": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 362,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -56494,18 +56487,18 @@
           "http_status": 200,
           "latency_ms": 310,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 313,
+          "healthy": true
         }
       ]
     },
     "chs-nonna": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 158,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -61202,18 +61195,18 @@
           "http_status": 503,
           "latency_ms": 260,
           "healthy": false
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "gateway_error",
+          "http_status": 503,
+          "latency_ms": 240,
+          "healthy": false
         }
       ]
     },
     "emodnet-bathymetry": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 742,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -65910,18 +65903,18 @@
           "http_status": 200,
           "latency_ms": 1190,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1297,
+          "healthy": true
         }
       ]
     },
     "ausseabed-bathy": {
       "us-github-actions": [
-        {
-          "checked_at": "2026-12-20T22:32:28Z",
-          "classification": "ok",
-          "http_status": 200,
-          "latency_ms": 900,
-          "healthy": true
-        },
         {
           "checked_at": "2026-12-20T22:46:59Z",
           "classification": "ok",
@@ -70618,6 +70611,13 @@
           "http_status": 200,
           "latency_ms": 976,
           "healthy": true
+        },
+        {
+          "checked_at": "2026-12-28T01:04:51Z",
+          "classification": "ok",
+          "http_status": 200,
+          "latency_ms": 1221,
+          "healthy": true
         }
       ]
     }
@@ -70625,13 +70625,6 @@
   "retention_per_vantage": 672,
   "freshness": {
     "cdse-s2-l2a": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 2.4,
-        "latest_datetime": "2026-12-20T20:08:41Z",
-        "granule_id": "S2C_MSIL2A_20261220T200841_N0513_R128_T09VWD_20261220T205506"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -75328,16 +75321,16 @@
         "age_hours": 1.87,
         "latest_datetime": "2026-12-27T23:03:39Z",
         "granule_id": "S2B_MSIL2A_20261227T230339_N0513_R015_T57EVM_20261228T001900"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 2.02,
+        "latest_datetime": "2026-12-27T23:03:39Z",
+        "granule_id": "S2B_MSIL2A_20261227T230339_N0513_R015_T57EVM_20261228T001900"
       }
     ],
     "cdse-s1-grd": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 2.41,
-        "latest_datetime": "2026-12-20T20:08:09Z",
-        "granule_id": "S1C_EW_GRDM_1SSH_20261220T200809_20261220T200857_010862_015BF9_6D2D_COG"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -80034,16 +80027,16 @@
         "age_hours": 1.31,
         "latest_datetime": "2026-12-27T23:36:59Z",
         "granule_id": "S1C_IW_GRDH_1SDV_20261227T233659_20261227T233715_010966_015F8C_BFDA_COG"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 1.46,
+        "latest_datetime": "2026-12-27T23:36:59Z",
+        "granule_id": "S1C_IW_GRDH_1SDV_20261227T233659_20261227T233715_010966_015F8C_BFDA_COG"
       }
     ],
     "cmr-viirs-vj109ga": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 46.54,
-        "latest_datetime": "2026-12-19T00:00:00Z",
-        "granule_id": "VJ109GA.A2026353.h11v01.002.2026354072629"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -84740,16 +84733,16 @@
         "age_hours": 48.93,
         "latest_datetime": "2026-12-26T00:00:00Z",
         "granule_id": "VJ109GA.A2026360.h00v10.002.2026361065413"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 49.08,
+        "latest_datetime": "2026-12-26T00:00:00Z",
+        "granule_id": "VJ109GA.A2026360.h00v10.002.2026361065413"
       }
     ],
     "cmr-hls-hlss30": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 46.56,
-        "latest_datetime": "2026-12-18T23:59:00Z",
-        "granule_id": "HLS.S30.T57LUL.2026352T235739.v2.0"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -89446,16 +89439,16 @@
         "age_hours": 26.62,
         "latest_datetime": "2026-12-26T22:18:47Z",
         "granule_id": "HLS.S30.T01RGJ.2026360T221831.v2.0"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 26.48,
+        "latest_datetime": "2026-12-26T22:36:11Z",
+        "granule_id": "HLS.S30.T60HTE.2026360T223541.v2.0"
       }
     ],
     "earth-search-s2-l2a": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 2.37,
-        "latest_datetime": "2026-12-20T20:10:19Z",
-        "granule_id": "S2C_8UPC_20261220_0_L2A"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -94152,16 +94145,16 @@
         "age_hours": 1.76,
         "latest_datetime": "2026-12-27T23:10:23Z",
         "granule_id": "S2B_48CWP_20261227_1_L2A"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 1.9,
+        "latest_datetime": "2026-12-27T23:10:52Z",
+        "granule_id": "S2B_45CWM_20261227_2_L2A"
       }
     ],
     "pc-s2-l2a": [
-      {
-        "checked_at": "2026-12-20T22:32:28Z",
-        "status": "fresh",
-        "age_hours": 8.29,
-        "latest_datetime": "2026-12-20T14:15:19Z",
-        "granule_id": "S2B_MSIL2A_20261220T141519_R053_T24VWN_20261220T150533"
-      },
       {
         "checked_at": "2026-12-20T22:46:59Z",
         "status": "fresh",
@@ -98856,6 +98849,13 @@
         "checked_at": "2026-12-28T00:55:51Z",
         "status": "fresh",
         "age_hours": 12.43,
+        "latest_datetime": "2026-12-27T12:30:19Z",
+        "granule_id": "S2B_MSIL2A_20261227T123019_R009_T27TWF_20261227T145500"
+      },
+      {
+        "checked_at": "2026-12-28T01:04:51Z",
+        "status": "fresh",
+        "age_hours": 12.58,
         "latest_datetime": "2026-12-27T12:30:19Z",
         "granule_id": "S2B_MSIL2A_20261227T123019_R009_T27TWF_20261227T145500"
       }
